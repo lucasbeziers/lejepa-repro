@@ -1,0 +1,115 @@
+% Found modes: ['infonce', 'lejepa', 'whiten'], dims: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+
+% ── Main text: three-way comparison ──
+\begin{table}[t]
+\centering
+\caption{\textbf{Scaling Comparison Across Regularizers} (mean $\pm$ std, 5 seeds). All three Gaussianity-enforcing objectives are tested on the same RealNVP mixing with matched encoder. SIGReg and VICReg (batch-statistic estimators) maintain $R^2 > 0.999$ up to $N{=}1024$, consistent with Thm.~\ref{thm:approx}. InfoNCE (pair-based) matches at low $N$ but degrades at scale under fixed kernel width $\sigma{=}1$, illustrating the per-dimension tuning required by pair-based estimators. Per-method details (orthogonality, regularizer loss) in App.~\ref{app:scaling}, Tabs.~\ref{tab:scaling-sigreg}--\ref{tab:scaling-infonce}.}
+\label{tab:scaling-comparison}
+\begin{tabular}{r c ccc}
+\toprule
+  & \textbf{Mixing} & \multicolumn{3}{c}{\textbf{Linear identifiability} $R^2(h \to z)$} \\
+\cmidrule(lr){3-5}
+$N$ & $R^2(x \to z)$ & SIGReg & VICReg & InfoNCE \\
+ & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-5}$} & {\scriptsize $\pm$std\,$\times 10^{-4}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} \\
+\midrule
+  2 & 0.781\tiny{$\pm$2.1} & 0.999998\tiny{$\pm$0.03} & 0.999996\tiny{$\pm$0.00} & 0.950961\tiny{$\pm$1.6} \\
+  4 & 0.727\tiny{$\pm$24} & 0.999996\tiny{$\pm$0.12} & 0.999987\tiny{$\pm$0.05} & 0.910871\tiny{$\pm$8.2} \\
+  8 & 0.728\tiny{$\pm$10} & 0.999993\tiny{$\pm$0.09} & 0.999988\tiny{$\pm$0.00} & 0.886818\tiny{$\pm$42} \\
+  16 & 0.734\tiny{$\pm$6.3} & 0.999988\tiny{$\pm$0.04} & 0.999987\tiny{$\pm$0.00} & 0.999880\tiny{$\pm$0.01} \\
+  32 & 0.737\tiny{$\pm$2.5} & 0.999981\tiny{$\pm$0.07} & 0.999981\tiny{$\pm$0.00} & 0.907823\tiny{$\pm$26} \\
+  64 & 0.737\tiny{$\pm$1.3} & 0.999966\tiny{$\pm$0.09} & 0.999968\tiny{$\pm$0.00} & 0.649131\tiny{$\pm$2.7} \\
+  128 & 0.739\tiny{$\pm$0.77} & 0.999938\tiny{$\pm$0.08} & 0.999941\tiny{$\pm$0.00} & 0.567024\tiny{$\pm$6.7} \\
+  256 & 0.742\tiny{$\pm$0.36} & 0.999883\tiny{$\pm$0.08} & 0.999889\tiny{$\pm$0.00} & 0.696664\tiny{$\pm$0.48} \\
+  512 & 0.749\tiny{$\pm$0.16} & 0.999775\tiny{$\pm$0.02} & 0.999785\tiny{$\pm$0.00} & 0.704352\tiny{$\pm$0.22} \\
+  1024 & 0.763\tiny{$\pm$0.13} & 0.999561\tiny{$\pm$0.03} & 0.999581\tiny{$\pm$0.00} & 0.720110\tiny{$\pm$0.07} \\
+  2048 & 0.768\tiny{$\pm$0.07} & 0.999043\tiny{$\pm$0.03} & 0.999094\tiny{$\pm$0.00} & 0.727133\tiny{$\pm$0.04} \\
+  4096 & 0.768\tiny{$\pm$0.02} & 0.662779\tiny{$\pm$61} & 0.648273\tiny{$\pm$30} & 0.727091\tiny{$\pm$0.03} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ── Appendix: detailed per-method tables ──
+\begin{table}[t]
+\centering
+\caption{\textbf{Scaling Experiment (SIGReg)} (mean $\pm$ std, 5 seeds). The RealNVP mixing is consistently nonlinear across dimensions ($R^2(x \to z) < 1$). The learned model nonetheless recovers the true latents at all dimensions. Training losses are stable; orthogonality error grows gradually with $N$.}
+\label{tab:scaling-sigreg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r cc cc c cc}
+\toprule
+ \multicolumn{1}{c}{\textbf{Latents}} & \multicolumn{2}{c}{\textbf{Mixing difficulty}} & \multicolumn{2}{c}{\textbf{Linear identifiability}} & \multicolumn{1}{c}{\textbf{Orthogonality}} & \multicolumn{2}{c}{\textbf{SIGReg losses}} \\
+\cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-6} \cmidrule(lr){7-8}
+$N$ & $R^2(z \to x)$ & $R^2(x \to z)$ & $R^2(z \to h)$ & $R^2(h \to z)$ & $\|\hat Q^\top \hat Q - I\|_F / \sqrt{N}$ & Align & SIGReg \\
+ & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-5}$} & {\scriptsize $\pm$std\,$\times 10^{-5}$} & {\scriptsize $\pm$std} & {\scriptsize $\pm$std\,$\times 10^{-4}$} & {\scriptsize $\pm$std} \\
+\midrule
+  $2^{1}$ & 0.870\tiny{$\pm$1.3} & 0.781\tiny{$\pm$2.9} & 0.99999\tiny{$\pm$0.03} & 0.99999\tiny{$\pm$0.03} & 0.000\tiny{$\pm$0.00} & 0.0472\tiny{$\pm$15} & 2.54\tiny{$\pm$1.4} \\
+  $2^{2}$ & 0.864\tiny{$\pm$17} & 0.724\tiny{$\pm$24} & 0.99999\tiny{$\pm$0.12} & 0.99999\tiny{$\pm$0.12} & 0.001\tiny{$\pm$0.00} & 0.0475\tiny{$\pm$10} & 2.09\tiny{$\pm$1.3} \\
+  $2^{3}$ & 0.865\tiny{$\pm$4.8} & 0.729\tiny{$\pm$10} & 0.99999\tiny{$\pm$0.09} & 0.99999\tiny{$\pm$0.09} & 0.001\tiny{$\pm$0.00} & 0.0473\tiny{$\pm$13} & 2.06\tiny{$\pm$0.78} \\
+  $2^{4}$ & 0.860\tiny{$\pm$6.9} & 0.733\tiny{$\pm$5.9} & 0.99998\tiny{$\pm$0.04} & 0.99998\tiny{$\pm$0.04} & 0.002\tiny{$\pm$0.00} & 0.0476\tiny{$\pm$3.6} & 1.76\tiny{$\pm$0.18} \\
+  $2^{5}$ & 0.853\tiny{$\pm$2.7} & 0.738\tiny{$\pm$1.9} & 0.99998\tiny{$\pm$0.07} & 0.99998\tiny{$\pm$0.07} & 0.003\tiny{$\pm$0.00} & 0.0479\tiny{$\pm$5.0} & 1.93\tiny{$\pm$0.17} \\
+  $2^{6}$ & 0.853\tiny{$\pm$1.6} & 0.737\tiny{$\pm$1.3} & 0.99996\tiny{$\pm$0.09} & 0.99996\tiny{$\pm$0.09} & 0.005\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$2.1} & 1.83\tiny{$\pm$0.15} \\
+  $2^{7}$ & 0.853\tiny{$\pm$0.89} & 0.739\tiny{$\pm$0.77} & 0.99993\tiny{$\pm$0.08} & 0.99993\tiny{$\pm$0.08} & 0.007\tiny{$\pm$0.00} & 0.0487\tiny{$\pm$0.99} & 1.89\tiny{$\pm$0.18} \\
+  $2^{8}$ & 0.855\tiny{$\pm$0.29} & 0.742\tiny{$\pm$0.36} & 0.99988\tiny{$\pm$0.08} & 0.99988\tiny{$\pm$0.08} & 0.010\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$3.3} & 1.88\tiny{$\pm$0.17} \\
+  $2^{9}$ & 0.858\tiny{$\pm$0.22} & 0.749\tiny{$\pm$0.16} & 0.99977\tiny{$\pm$0.02} & 0.99977\tiny{$\pm$0.02} & 0.015\tiny{$\pm$0.00} & 0.0489\tiny{$\pm$1.1} & 1.97\tiny{$\pm$0.08} \\
+  $2^{10}$ & 0.866\tiny{$\pm$0.11} & 0.763\tiny{$\pm$0.13} & 0.99956\tiny{$\pm$0.02} & 0.99956\tiny{$\pm$0.03} & 0.023\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$1.2} & 1.89\tiny{$\pm$0.03} \\
+  $2^{11}$ & 0.869\tiny{$\pm$0.06} & 0.768\tiny{$\pm$0.07} & 0.99904\tiny{$\pm$0.03} & 0.99904\tiny{$\pm$0.03} & 0.035\tiny{$\pm$0.00} & 0.0491\tiny{$\pm$0.65} & 1.86\tiny{$\pm$0.07} \\
+  $2^{12}$ & 0.869\tiny{$\pm$0.02} & 0.768\tiny{$\pm$0.02} & 0.75458\tiny{$\pm$52} & 0.66277\tiny{$\pm$61} & 2.346\tiny{$\pm$0.12} & 0.2703\tiny{$\pm$13} & 49.54\tiny{$\pm$1.1} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Scaling Experiment (VICReg)} (mean $\pm$ std, 5 seeds). VICReg matches SIGReg on linear identifiability across all dimensions; orthogonality error grows similarly with $N$. The whitening loss is stable and small throughout.}
+\label{tab:scaling-vicreg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r cc cc c cc}
+\toprule
+ \multicolumn{1}{c}{\textbf{Latents}} & \multicolumn{2}{c}{\textbf{Mixing difficulty}} & \multicolumn{2}{c}{\textbf{Linear identifiability}} & \multicolumn{1}{c}{\textbf{Orthogonality}} & \multicolumn{2}{c}{\textbf{VICReg losses}} \\
+\cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-6} \cmidrule(lr){7-8}
+$N$ & $R^2(z \to x)$ & $R^2(x \to z)$ & $R^2(z \to h)$ & $R^2(h \to z)$ & $\|\hat Q^\top \hat Q - I\|_F / \sqrt{N}$ & Align & Whitening \\
+ & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-4}$} & {\scriptsize $\pm$std\,$\times 10^{-4}$} & {\scriptsize $\pm$std} & {\scriptsize $\pm$std\,$\times 10^{-4}$} & {\scriptsize $\pm$std\,$\times 10^{-4}$} \\
+\midrule
+  $2^{1}$ & 0.871\tiny{$\pm$0.66} & 0.782\tiny{$\pm$1.7} & 0.99999\tiny{$\pm$0.00} & 0.99999\tiny{$\pm$0.00} & 0.001\tiny{$\pm$0.00} & 0.0491\tiny{$\pm$24} & 0.0022\tiny{$\pm$13} \\
+  $2^{2}$ & 0.865\tiny{$\pm$15} & 0.726\tiny{$\pm$24} & 0.99998\tiny{$\pm$0.05} & 0.99998\tiny{$\pm$0.05} & 0.001\tiny{$\pm$0.00} & 0.0476\tiny{$\pm$11} & 0.0041\tiny{$\pm$13} \\
+  $2^{3}$ & 0.869\tiny{$\pm$4.4} & 0.731\tiny{$\pm$8.1} & 0.99998\tiny{$\pm$0.00} & 0.99998\tiny{$\pm$0.00} & 0.002\tiny{$\pm$0.00} & 0.0476\tiny{$\pm$13} & 0.0045\tiny{$\pm$12} \\
+  $2^{4}$ & 0.860\tiny{$\pm$6.9} & 0.733\tiny{$\pm$5.9} & 0.99998\tiny{$\pm$0.00} & 0.99998\tiny{$\pm$0.00} & 0.002\tiny{$\pm$0.00} & 0.0476\tiny{$\pm$3.6} & 0.0036\tiny{$\pm$2.8} \\
+  $2^{5}$ & 0.855\tiny{$\pm$1.4} & 0.736\tiny{$\pm$2.1} & 0.99998\tiny{$\pm$0.00} & 0.99998\tiny{$\pm$0.00} & 0.003\tiny{$\pm$0.00} & 0.0477\tiny{$\pm$6.7} & 0.0035\tiny{$\pm$3.3} \\
+  $2^{6}$ & 0.853\tiny{$\pm$1.6} & 0.737\tiny{$\pm$1.3} & 0.99996\tiny{$\pm$0.00} & 0.99996\tiny{$\pm$0.00} & 0.004\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$2.1} & 0.0035\tiny{$\pm$1.8} \\
+  $2^{7}$ & 0.853\tiny{$\pm$0.89} & 0.739\tiny{$\pm$0.77} & 0.99994\tiny{$\pm$0.00} & 0.99994\tiny{$\pm$0.00} & 0.006\tiny{$\pm$0.00} & 0.0487\tiny{$\pm$0.99} & 0.0035\tiny{$\pm$0.75} \\
+  $2^{8}$ & 0.855\tiny{$\pm$0.29} & 0.742\tiny{$\pm$0.36} & 0.99988\tiny{$\pm$0.00} & 0.99988\tiny{$\pm$0.00} & 0.009\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$3.3} & 0.0035\tiny{$\pm$0.44} \\
+  $2^{9}$ & 0.858\tiny{$\pm$0.22} & 0.749\tiny{$\pm$0.16} & 0.99978\tiny{$\pm$0.00} & 0.99978\tiny{$\pm$0.00} & 0.014\tiny{$\pm$0.00} & 0.0489\tiny{$\pm$1.1} & 0.0035\tiny{$\pm$0.34} \\
+  $2^{10}$ & 0.866\tiny{$\pm$0.11} & 0.763\tiny{$\pm$0.13} & 0.99958\tiny{$\pm$0.00} & 0.99958\tiny{$\pm$0.00} & 0.022\tiny{$\pm$0.00} & 0.0488\tiny{$\pm$1.2} & 0.0035\tiny{$\pm$0.19} \\
+  $2^{11}$ & 0.869\tiny{$\pm$0.06} & 0.768\tiny{$\pm$0.07} & 0.99909\tiny{$\pm$0.00} & 0.99909\tiny{$\pm$0.00} & 0.033\tiny{$\pm$0.00} & 0.0491\tiny{$\pm$0.65} & 0.0035\tiny{$\pm$0.13} \\
+  $2^{12}$ & 0.869\tiny{$\pm$0.02} & 0.768\tiny{$\pm$0.02} & 0.74182\tiny{$\pm$14} & 0.64827\tiny{$\pm$30} & 2.255\tiny{$\pm$0.16} & 0.2810\tiny{$\pm$51} & 0.0183\tiny{$\pm$6.3} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Scaling Experiment (InfoNCE)} (mean $\pm$ std, 5 seeds). InfoNCE matches the batch-statistic methods at low $N$ but degrades at scale under a fixed Gaussian kernel width. The InfoNCE column shows the total contrastive loss (not decomposable into alignment plus regularizer), which inflates with $N$ as the per-dimension kernel-width assumption breaks down.}
+\label{tab:scaling-infonce}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r cc cc c cc}
+\toprule
+ \multicolumn{1}{c}{\textbf{Latents}} & \multicolumn{2}{c}{\textbf{Mixing difficulty}} & \multicolumn{2}{c}{\textbf{Linear identifiability}} & \multicolumn{1}{c}{\textbf{Orthogonality}} & \multicolumn{2}{c}{\textbf{InfoNCE losses}} \\
+\cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-6} \cmidrule(lr){7-8}
+$N$ & $R^2(z \to x)$ & $R^2(x \to z)$ & $R^2(z \to h)$ & $R^2(h \to z)$ & $\|\hat Q^\top \hat Q - I\|_F / \sqrt{N}$ & Align & InfoNCE \\
+ & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std} & {\scriptsize $\pm$std\,$\times 10^{-3}$} & {\scriptsize $\pm$std} \\
+\midrule
+  $2^{1}$ & 0.870\tiny{$\pm$0.92} & 0.781\tiny{$\pm$1.4} & 0.96030\tiny{$\pm$2.4} & 0.95096\tiny{$\pm$1.6} & 0.505\tiny{$\pm$0.06} & 0.0653\tiny{$\pm$5.1} & 4.529\tiny{$\pm$0.03} \\
+  $2^{2}$ & 0.855\tiny{$\pm$11} & 0.730\tiny{$\pm$23} & 0.93874\tiny{$\pm$8.1} & 0.91087\tiny{$\pm$8.2} & 0.908\tiny{$\pm$0.12} & 0.0866\tiny{$\pm$5.0} & 3.557\tiny{$\pm$0.03} \\
+  $2^{3}$ & 0.870\tiny{$\pm$2.0} & 0.724\tiny{$\pm$12} & 0.92503\tiny{$\pm$25} & 0.88681\tiny{$\pm$42} & 0.876\tiny{$\pm$0.11} & 0.0883\tiny{$\pm$11} & 1.811\tiny{$\pm$0.05} \\
+  $2^{4}$ & 0.858\tiny{$\pm$6.4} & 0.736\tiny{$\pm$6.8} & 0.99988\tiny{$\pm$0.01} & 0.99988\tiny{$\pm$0.01} & 0.010\tiny{$\pm$0.00} & 0.0489\tiny{$\pm$1.2} & 0.156\tiny{$\pm$0.01} \\
+  $2^{5}$ & 0.853\tiny{$\pm$3.0} & 0.737\tiny{$\pm$3.0} & 0.92205\tiny{$\pm$18} & 0.90782\tiny{$\pm$26} & 0.393\tiny{$\pm$0.07} & 0.0738\tiny{$\pm$6.5} & 0.000\tiny{$\pm$0.00} \\
+  $2^{6}$ & 0.853\tiny{$\pm$1.6} & 0.737\tiny{$\pm$1.3} & 0.77335\tiny{$\pm$1.9} & 0.64913\tiny{$\pm$2.7} & 1.749\tiny{$\pm$0.05} & 0.2121\tiny{$\pm$1.4} & 0.002\tiny{$\pm$0.00} \\
+  $2^{7}$ & 0.853\tiny{$\pm$0.89} & 0.739\tiny{$\pm$0.77} & 0.77228\tiny{$\pm$5.0} & 0.56702\tiny{$\pm$6.7} & 4.866\tiny{$\pm$0.08} & 0.3803\tiny{$\pm$6.2} & 0.000\tiny{$\pm$0.00} \\
+  $2^{8}$ & 0.855\tiny{$\pm$0.29} & 0.742\tiny{$\pm$0.36} & 0.83729\tiny{$\pm$0.45} & 0.69666\tiny{$\pm$0.48} & 3.923\tiny{$\pm$0.04} & 0.2527\tiny{$\pm$1.8} & 0.000\tiny{$\pm$0.00} \\
+  $2^{9}$ & 0.858\tiny{$\pm$0.22} & 0.749\tiny{$\pm$0.16} & 0.84130\tiny{$\pm$0.12} & 0.70435\tiny{$\pm$0.22} & 3.945\tiny{$\pm$0.00} & 0.2542\tiny{$\pm$1.4} & 0.000\tiny{$\pm$0.00} \\
+  $2^{10}$ & 0.866\tiny{$\pm$0.11} & 0.763\tiny{$\pm$0.13} & 0.84968\tiny{$\pm$0.12} & 0.72011\tiny{$\pm$0.07} & 4.001\tiny{$\pm$0.01} & 0.2512\tiny{$\pm$1.3} & 0.000\tiny{$\pm$0.00} \\
+  $2^{11}$ & 0.869\tiny{$\pm$0.06} & 0.768\tiny{$\pm$0.07} & 0.85342\tiny{$\pm$0.06} & 0.72713\tiny{$\pm$0.04} & 4.029\tiny{$\pm$0.00} & 0.2517\tiny{$\pm$0.95} & 0.000\tiny{$\pm$0.00} \\
+  $2^{12}$ & 0.869\tiny{$\pm$0.02} & 0.768\tiny{$\pm$0.02} & 0.85342\tiny{$\pm$0.03} & 0.72709\tiny{$\pm$0.03} & 4.027\tiny{$\pm$0.00} & 0.2515\tiny{$\pm$0.33} & 0.000\tiny{$\pm$0.00} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+

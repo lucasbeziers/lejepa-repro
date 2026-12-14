@@ -1,0 +1,6 @@
+# Experiment environment (Python 3.11). Same pins locally (CPU wheel of torch) and in the Modal image (CUDA 12.8 wheel).
+torch==2.8.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+PyYAML==6.0.4

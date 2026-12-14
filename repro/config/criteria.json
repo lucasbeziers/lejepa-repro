@@ -1,0 +1,46 @@
+{
+  "_source": "Verdict criteria validated by the owner on 2026-12-06 (docs/PLAN.md, section 4 bis). The claim card gives no numerical falsification threshold.",
+  "metric": "r2_hz (R2(h -> z)), seed mean, evaluated with the paper's protocol (8N evaluation points when N > 1250)",
+  "verdict_rule": "verified if V0-V3 all pass; falsified if one fails clearly; inconclusive otherwise",
+  "criteria": [
+    {
+      "id": "V0",
+      "statement": "The pair, selection and probe contracts are independently authenticated",
+      "probe_agreement_tolerance": 1e-06
+    },
+    {
+      "id": "V1",
+      "statement": "SIGReg and VICReg keep R2(h -> z) > 0.999 for every N <= 2048",
+      "objectives": [
+        "SIGReg",
+        "VICReg"
+      ],
+      "max_latent_dim": 2048,
+      "batch_size": 256,
+      "min_r2": 0.999
+    },
+    {
+      "id": "V2",
+      "statement": "InfoNCE has R2 >= 0.99 at N = 16 but < 0.90 for every N >= 64",
+      "objective": "InfoNCE",
+      "matching_latent_dim": 16,
+      "matching_min_r2": 0.99,
+      "degraded_min_latent_dim": 64,
+      "degraded_max_r2": 0.9,
+      "batch_size": 256
+    },
+    {
+      "id": "V3",
+      "statement": "At N = 4096 with batch 256, SIGReg and VICReg stay below 0.999; with batch 1024, SIGReg goes back above 0.999",
+      "latent_dim": 4096,
+      "failing_batch_size": 256,
+      "failing_objectives": [
+        "SIGReg",
+        "VICReg"
+      ],
+      "threshold_r2": 0.999,
+      "rescue_batch_size": 1024,
+      "rescue_objective": "SIGReg"
+    }
+  ]
+}

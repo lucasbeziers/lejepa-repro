@@ -1,0 +1,406 @@
+{
+  "tag": "batch/20261206T112417Z_2a362fe",
+  "repo_commit": "2a362fe2462c1fea88fabde1019fb35039d53d89",
+  "gpu": "A100-40GB",
+  "cells": 44,
+  "failed": 0,
+  "gpu_seconds": 24580.499999999993,
+  "statuses": [
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=2048_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998045563697815,
+      "r2_hz_paper_protocol": 0.9997105002403259,
+      "probe_agrees": true,
+      "wall_time_seconds": 1361.7
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=2048_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998047351837158,
+      "r2_hz_paper_protocol": 0.9997105598449707,
+      "probe_agrees": true,
+      "wall_time_seconds": 1342.1
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=2048_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998046159744263,
+      "r2_hz_paper_protocol": 0.9997105598449707,
+      "probe_agrees": true,
+      "wall_time_seconds": 1389.7
+    },
+    {
+      "cell": "batch_curve/N=4096_infonce_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.8158656358718872,
+      "r2_hz_paper_protocol": 0.7270519733428955,
+      "probe_agrees": true,
+      "wall_time_seconds": 1143.9
+    },
+    {
+      "cell": "batch_curve/N=4096_infonce_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.8159059286117554,
+      "r2_hz_paper_protocol": 0.727110743522644,
+      "probe_agrees": true,
+      "wall_time_seconds": 1289.3
+    },
+    {
+      "cell": "batch_curve/N=4096_infonce_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.8158838152885437,
+      "r2_hz_paper_protocol": 0.727141261100769,
+      "probe_agrees": true,
+      "wall_time_seconds": 1287.6
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=2048_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998027086257935,
+      "r2_hz_paper_protocol": 0.9997077584266663,
+      "probe_agrees": true,
+      "wall_time_seconds": 1076.9
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=2048_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998707175254822,
+      "r2_hz_paper_protocol": 0.9998577237129211,
+      "probe_agrees": true,
+      "wall_time_seconds": 327.4
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=2048_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.999802827835083,
+      "r2_hz_paper_protocol": 0.999707818031311,
+      "probe_agrees": true,
+      "wall_time_seconds": 1070.4
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=2048_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998704791069031,
+      "r2_hz_paper_protocol": 0.9998573660850525,
+      "probe_agrees": true,
+      "wall_time_seconds": 327.0
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=2048_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998027682304382,
+      "r2_hz_paper_protocol": 0.999707818031311,
+      "probe_agrees": true,
+      "wall_time_seconds": 1065.1
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=2048_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998703598976135,
+      "r2_hz_paper_protocol": 0.9998573660850525,
+      "probe_agrees": true,
+      "wall_time_seconds": 327.0
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=1024_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9996344447135925,
+      "r2_hz_paper_protocol": 0.9994578957557678,
+      "probe_agrees": true,
+      "wall_time_seconds": 784.1
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9991172552108765,
+      "r2_hz_paper_protocol": 0.998692512512207,
+      "probe_agrees": true,
+      "wall_time_seconds": 405.8
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=1024_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.999634861946106,
+      "r2_hz_paper_protocol": 0.9994580149650574,
+      "probe_agrees": true,
+      "wall_time_seconds": 774.2
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9991181492805481,
+      "r2_hz_paper_protocol": 0.9986933469772339,
+      "probe_agrees": true,
+      "wall_time_seconds": 401.7
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=1024_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9996340274810791,
+      "r2_hz_paper_protocol": 0.9994574785232544,
+      "probe_agrees": true,
+      "wall_time_seconds": 764.4
+    },
+    {
+      "cell": "batch_curve/N=4096_lejepa_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9991178512573242,
+      "r2_hz_paper_protocol": 0.9986922740936279,
+      "probe_agrees": true,
+      "wall_time_seconds": 398.4
+    },
+    {
+      "cell": "batch_rescue/N=4096_lejepa_batch=1024_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9996289014816284,
+      "r2_hz_paper_protocol": 0.9994496703147888,
+      "probe_agrees": true,
+      "wall_time_seconds": 617.8
+    },
+    {
+      "cell": "batch_curve/N=2048_infonce_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.7521746158599854,
+      "r2_hz_paper_protocol": 0.7271507382392883,
+      "probe_agrees": true,
+      "wall_time_seconds": 553.5
+    },
+    {
+      "cell": "batch_rescue/N=4096_lejepa_batch=1024_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9996293187141418,
+      "r2_hz_paper_protocol": 0.9994498491287231,
+      "probe_agrees": true,
+      "wall_time_seconds": 617.2
+    },
+    {
+      "cell": "batch_curve/N=2048_infonce_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.751853883266449,
+      "r2_hz_paper_protocol": 0.7271038889884949,
+      "probe_agrees": true,
+      "wall_time_seconds": 553.6
+    },
+    {
+      "cell": "batch_rescue/N=4096_lejepa_batch=1024_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.999628484249115,
+      "r2_hz_paper_protocol": 0.9994492530822754,
+      "probe_agrees": true,
+      "wall_time_seconds": 617.8
+    },
+    {
+      "cell": "batch_curve/N=2048_infonce_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.7520140409469604,
+      "r2_hz_paper_protocol": 0.7272177338600159,
+      "probe_agrees": true,
+      "wall_time_seconds": 553.0
+    },
+    {
+      "cell": "slices/N=4096_lejepa_batch=1024_slices=1024_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9996286630630493,
+      "r2_hz_paper_protocol": 0.9994494318962097,
+      "probe_agrees": true,
+      "wall_time_seconds": 688.8
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.999182939529419,
+      "r2_hz_paper_protocol": 0.9987898468971252,
+      "probe_agrees": true,
+      "wall_time_seconds": 481.3
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9991834759712219,
+      "r2_hz_paper_protocol": 0.9987902045249939,
+      "probe_agrees": true,
+      "wall_time_seconds": 476.2
+    },
+    {
+      "cell": "batch_curve/N=4096_whiten_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9991833567619324,
+      "r2_hz_paper_protocol": 0.998789370059967,
+      "probe_agrees": true,
+      "wall_time_seconds": 476.2
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995724558830261,
+      "r2_hz_paper_protocol": 0.9995294213294983,
+      "probe_agrees": true,
+      "wall_time_seconds": 130.8
+    },
+    {
+      "cell": "slices/N=4096_lejepa_batch=256_slices=1024_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.7728132605552673,
+      "r2_hz_paper_protocol": 0.6627391576766968,
+      "probe_agrees": true,
+      "wall_time_seconds": 310.6
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=2048_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998718500137329,
+      "r2_hz_paper_protocol": 0.9998589754104614,
+      "probe_agrees": true,
+      "wall_time_seconds": 384.3
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=2048_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998716711997986,
+      "r2_hz_paper_protocol": 0.9998586177825928,
+      "probe_agrees": true,
+      "wall_time_seconds": 384.3
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=512_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995609521865845,
+      "r2_hz_paper_protocol": 0.9995167255401611,
+      "probe_agrees": true,
+      "wall_time_seconds": 115.6
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=2048_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9998714923858643,
+      "r2_hz_paper_protocol": 0.9998586773872375,
+      "probe_agrees": true,
+      "wall_time_seconds": 392.4
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=1024_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9997679591178894,
+      "r2_hz_paper_protocol": 0.9997444152832031,
+      "probe_agrees": true,
+      "wall_time_seconds": 214.1
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=1024_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9997674226760864,
+      "r2_hz_paper_protocol": 0.999744176864624,
+      "probe_agrees": true,
+      "wall_time_seconds": 214.1
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=1024_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9997673630714417,
+      "r2_hz_paper_protocol": 0.9997442960739136,
+      "probe_agrees": true,
+      "wall_time_seconds": 214.0
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995719790458679,
+      "r2_hz_paper_protocol": 0.9995287656784058,
+      "probe_agrees": true,
+      "wall_time_seconds": 133.3
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=1024_slices=256_seed=0",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9997645616531372,
+      "r2_hz_paper_protocol": 0.999740719795227,
+      "probe_agrees": true,
+      "wall_time_seconds": 184.0
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=1024_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.999764084815979,
+      "r2_hz_paper_protocol": 0.999740481376648,
+      "probe_agrees": true,
+      "wall_time_seconds": 184.2
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=1024_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9997639656066895,
+      "r2_hz_paper_protocol": 0.9997406005859375,
+      "probe_agrees": true,
+      "wall_time_seconds": 184.2
+    },
+    {
+      "cell": "batch_curve/N=2048_whiten_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995719194412231,
+      "r2_hz_paper_protocol": 0.9995293021202087,
+      "probe_agrees": true,
+      "wall_time_seconds": 131.2
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=512_slices=256_seed=1",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995604753494263,
+      "r2_hz_paper_protocol": 0.9995161294937134,
+      "probe_agrees": true,
+      "wall_time_seconds": 115.7
+    },
+    {
+      "cell": "batch_curve/N=2048_lejepa_batch=512_slices=256_seed=2",
+      "gpu": "A100-40GB",
+      "ok": true,
+      "r2_hz_upstream": 0.9995603561401367,
+      "r2_hz_paper_protocol": 0.9995166659355164,
+      "probe_agrees": true,
+      "wall_time_seconds": 115.6
+    }
+  ]
+}

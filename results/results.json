@@ -1,0 +1,379 @@
+{
+  "claim_id": "2605.26379/table-1",
+  "metric": "R2(h -> z), seed mean over 5 seeds (3 for the batch-1024 rescue)",
+  "entrypoint": "reproduce.sh",
+  "hardware": "NVIDIA A100 (40 GB SXM4 or 80 GB PCIe, as Modal placed each cell)",
+  "verdict": "verified",
+  "results": [
+    {
+      "latent_dim": 2,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999998,
+      "paper_reported_std": 3.4e-07,
+      "measured_mean": 0.999998152256012,
+      "measured_std": 3.413634553736771e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 2,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999996,
+      "paper_reported_std": 8.4e-07,
+      "measured_mean": 0.9999965548515319,
+      "measured_std": 8.441162570524445e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 2,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.950961,
+      "paper_reported_std": 0.0016,
+      "measured_mean": 0.9509612917900085,
+      "measured_std": 0.0016915955758688244,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999996,
+      "paper_reported_std": 1.2e-06,
+      "measured_mean": 0.999996292591095,
+      "measured_std": 1.248229991217463e-06,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999987,
+      "paper_reported_std": 5.4e-06,
+      "measured_mean": 0.9999871492385864,
+      "measured_std": 5.486425432242042e-06,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.910871,
+      "paper_reported_std": 0.0082,
+      "measured_mean": 0.9108716726303101,
+      "measured_std": 0.00828413155520169,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 8,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999993,
+      "paper_reported_std": 9e-07,
+      "measured_mean": 0.9999933242797852,
+      "measured_std": 9.055199153343651e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 8,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999988,
+      "paper_reported_std": 4.8e-07,
+      "measured_mean": 0.9999886155128479,
+      "measured_std": 4.842304232499576e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 8,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.886818,
+      "paper_reported_std": 0.042,
+      "measured_mean": 0.886818528175354,
+      "measured_std": 0.04210586927622376,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 16,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999988,
+      "paper_reported_std": 4.9e-07,
+      "measured_mean": 0.9999889016151429,
+      "measured_std": 4.920904026162694e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 16,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999987,
+      "paper_reported_std": 4.6e-07,
+      "measured_mean": 0.9999872446060181,
+      "measured_std": 4.6932744228910274e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 16,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.99988,
+      "paper_reported_std": 1e-05,
+      "measured_mean": 0.999880063533783,
+      "measured_std": 1.113643204169217e-05,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 32,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999981,
+      "paper_reported_std": 7.2e-07,
+      "measured_mean": 0.9999813318252564,
+      "measured_std": 7.599533772711385e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 32,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999981,
+      "paper_reported_std": 9.4e-07,
+      "measured_mean": 0.9999814033508301,
+      "measured_std": 9.491934412667457e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 32,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.907809,
+      "paper_reported_std": 0.026,
+      "measured_mean": 0.9078230142593384,
+      "measured_std": 0.026056444207868207,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 64,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999966,
+      "paper_reported_std": 7.4e-07,
+      "measured_mean": 0.9999669671058655,
+      "measured_std": 9.753330788174994e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 64,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999968,
+      "paper_reported_std": 8.1e-07,
+      "measured_mean": 0.9999685049057007,
+      "measured_std": 8.484821152341006e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 64,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.648496,
+      "paper_reported_std": 0.0031,
+      "measured_mean": 0.6491313695907592,
+      "measured_std": 0.0027283742760739224,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 128,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999938,
+      "paper_reported_std": 3.2e-07,
+      "measured_mean": 0.9999387502670288,
+      "measured_std": 8.400660957073149e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 128,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999942,
+      "paper_reported_std": 7.2e-07,
+      "measured_mean": 0.9999419689178467,
+      "measured_std": 6.936710608470991e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 128,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.566955,
+      "paper_reported_std": 0.0066,
+      "measured_mean": 0.567024040222168,
+      "measured_std": 0.0067161115751826215,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 256,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999884,
+      "paper_reported_std": 7.9e-07,
+      "measured_mean": 0.9998835682868957,
+      "measured_std": 8.107984577718711e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 256,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999889,
+      "paper_reported_std": 7.2e-07,
+      "measured_mean": 0.9998891353607178,
+      "measured_std": 7.182297864624056e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 256,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.696587,
+      "paper_reported_std": 0.00049,
+      "measured_mean": 0.6966641068458557,
+      "measured_std": 0.00048629430862930664,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 512,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999775,
+      "paper_reported_std": 6.7e-07,
+      "measured_mean": 0.9997753143310547,
+      "measured_std": 2.016012015973063e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 512,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999785,
+      "paper_reported_std": 6.9e-07,
+      "measured_mean": 0.9997857332229614,
+      "measured_std": 2.1123939927422225e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 512,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.704393,
+      "paper_reported_std": 0.00026,
+      "measured_mean": 0.704352080821991,
+      "measured_std": 0.0002269569527190118,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 1024,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999561,
+      "paper_reported_std": 1.2e-06,
+      "measured_mean": 0.9995611548423767,
+      "measured_std": 3.0994415283203126e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 1024,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999582,
+      "paper_reported_std": 1.1e-06,
+      "measured_mean": 0.9995817899703979,
+      "measured_std": 2.958696757791247e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 1024,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.720241,
+      "paper_reported_std": 0.0002,
+      "measured_mean": 0.7201103687286377,
+      "measured_std": 7.419413609630672e-05,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 2048,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999043,
+      "paper_reported_std": 7.9e-07,
+      "measured_mean": 0.9990437984466553,
+      "measured_std": 3.3421148702803104e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 2048,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.999094,
+      "paper_reported_std": 7.5e-07,
+      "measured_mean": 0.9990948081016541,
+      "measured_std": 3.12228223173828e-07,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 2048,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.72714,
+      "paper_reported_std": 0.0001,
+      "measured_mean": 0.7271339535713196,
+      "measured_std": 4.6243826416869464e-05,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4096,
+      "batch_size": 256,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.663,
+      "paper_reported_std": null,
+      "measured_mean": 0.6627795696258545,
+      "measured_std": 0.000611495234290215,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4096,
+      "batch_size": 256,
+      "objective": "whiten",
+      "paper_reported_mean": 0.652,
+      "paper_reported_std": null,
+      "measured_mean": 0.6482738018035888,
+      "measured_std": 0.0030920225698163927,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4096,
+      "batch_size": 256,
+      "objective": "infonce",
+      "paper_reported_mean": 0.727111,
+      "paper_reported_std": 2e-05,
+      "measured_mean": 0.7270918250083923,
+      "measured_std": 3.4021830003731237e-05,
+      "measured_seeds": 5
+    },
+    {
+      "latent_dim": 4096,
+      "batch_size": 1024,
+      "objective": "lejepa",
+      "paper_reported_mean": 0.999449,
+      "paper_reported_std": null,
+      "measured_mean": 0.9994495908419291,
+      "measured_std": 2.497395890946495e-07,
+      "measured_seeds": 3
+    }
+  ]
+}

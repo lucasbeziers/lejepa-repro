@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a model unscramble a hidden world?</title>
+<link rel="stylesheet" href="bloc.css">
+<style>
+/* page layout only; colours, fonts, borders and shadows come from bloc.css tokens */
+.brand-name { font: 700 var(--t-ui)/1 var(--f-body); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: center; gap: var(--s5); padding: 40px var(--s5) 36px; background: var(--sel-soft); border: var(--bw) solid var(--ink); border-radius: var(--r); box-shadow: var(--sh-lg); }
+.hero h1 { margin: 0; font: 800 clamp(36px, 6vw, 64px)/1.02 var(--f-display); font-stretch: var(--stretch-display); letter-spacing: -0.01em; max-width: 16ch; }
+.hero-text { display: flex; flex-direction: column; gap: var(--s4); }
+.hero-demo { margin: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.hero-demo canvas { box-shadow: var(--sh); }
+.hero-demo figcaption { font: 600 var(--t-label)/1.3 var(--f-body); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.hero .hl { white-space: nowrap; background: linear-gradient(transparent 58%, var(--warn-bg) 58%); }
+.hero-lead { margin: 0; font-size: clamp(17px, 1.9vw, 21px); line-height: 1.5; max-width: 62ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+.panel { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.panel h3 { margin: 0; font: 800 var(--t-d4)/1.2 var(--f-display); font-stretch: var(--stretch-display); display: flex; align-items: center; gap: var(--s2); }
+.panel p { margin: 0; font-size: var(--t-ui); line-height: 1.45; color: var(--muted); }
+.step-no { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border: var(--bw) solid var(--ink); border-radius: 50%; font: 800 12px/1 var(--f-body); background: var(--sel); }
+canvas.view { width: 100%; aspect-ratio: 1; display: block; background: var(--white); border: var(--bw) solid var(--ink); border-radius: var(--r); }
+canvas.drawable { cursor: crosshair; touch-action: none; }
+.sources { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.sources .btn { min-height: var(--h-btn-sm); padding: 0 var(--s2); font-size: var(--t-label); box-shadow: var(--sh-sm); }
+.sources .btn[aria-pressed='true'] { background: var(--sel); }
+.knobs { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5em; gap: var(--s2) var(--s3); align-items: center; font-size: var(--t-ui); }
+.knobs output { font: 700 var(--t-ui) var(--f-body); text-align: right; font-variant-numeric: tabular-nums; }
+.score { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; font-size: var(--t-ui); }
+.score b { font: 800 var(--t-d1)/1 var(--f-display); font-stretch: var(--stretch-display); font-variant-numeric: tabular-nums; }
+.meter { height: 12px; border: var(--bw) solid var(--ink); border-radius: var(--r-sm); background: var(--white); overflow: hidden; }
+.meter > div { height: 100%; background: var(--act); width: 0; transition: width 80ms linear; }
+.message { min-height: 2.9em; margin: 0; font-size: var(--t-body); line-height: 1.45; }
+.race-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s4); align-items: center; }
+.timeline-labels { display: flex; justify-content: space-between; font-size: var(--t-label); color: var(--muted); margin-top: 2px; }
+.racer .score b { font-size: var(--t-d2); }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 500 11px var(--f-body); fill: var(--muted); }
+.chart .axis-title { font-weight: 600; fill: var(--ink); }
+.chart .label { font-weight: 700; fill: var(--ink); }
+.foot { font-size: var(--t-label); color: var(--muted); line-height: 1.5; margin: 0; }
+.scale-table { width: 100%; border-collapse: collapse; font-size: var(--t-ui); }
+.scale-table th, .scale-table td { padding: var(--s2) var(--s3); border-bottom: var(--bw-sm) solid var(--rule); text-align: right; }
+.scale-table th:first-child, .scale-table td:first-child { text-align: left; }
+.scale-table td.fail { color: var(--bad); font-weight: 700; }
+.scale-table td.pass { color: var(--good); font-weight: 700; }
+.key { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: var(--s1); }
+@media (max-width: 900px) { .trio, .race-head, .hero { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="4" fill="var(--sel)" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="16" cy="16" r="9" fill="none" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="12.5" cy="13.5" r="1.6" fill="var(--ink)" /><circle cx="19.5" cy="13.5" r="1.6" fill="var(--ink)" />
+        <path d="M11.5 18.5q4.5 4 9 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span class="brand-name">An interactive explainer</span>
+    </div>
+    <span class="muted small">for <a href="https://arxiv.org/abs/2605.26379" target="_blank" rel="noopener">When Does LeJEPA Learn a World Model?</a> (Klindt, LeCun, Balestriero)</span>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-text">
+    <h1 id="page-title">Can a model unscramble <span class="hl">a hidden world</span>?</h1>
+    <p class="hero-lead">Your picture is a hidden world. A fixed random neural network, the <b>lens</b>, scrambles it, and a model only ever sees the scrambled version. Can it turn its four knobs to undo the lens without ever seeing your picture?</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#game-title">Try to beat the model ↓</a>
+      <a class="btn" href="#race-title">Watch the race ↓</a>
+    </div>
+    </div>
+    <figure class="hero-demo">
+      <canvas class="view" id="hero-demo" width="320" height="320" aria-label="a scrambled picture straightening as SIGReg trains, on a loop"></canvas>
+      <figcaption id="hero-caption">SIGReg, step 0</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" aria-labelledby="game-title">
+    <div class="card-head"><h2 id="game-title">Beat the model</h2><span>the authors' own lens and model, with 2 hidden numbers</span></div>
+    <div class="trio">
+      <div class="panel">
+        <h3><span class="step-no">1</span>Your hidden world</h3>
+        <p>Pick a picture, upload a photo, or draw on it.</p>
+        <canvas class="view drawable" id="world" width="320" height="320" aria-label="the hidden world: your picture, drawable"></canvas>
+        <div class="sources" id="sources">
+          <button class="btn" type="button" data-source="smiley" aria-pressed="true">Smiley</button>
+          <button class="btn" type="button" data-source="rainbow">Rainbow</button>
+          <button class="btn" type="button" data-source="text">Text</button>
+          <button class="btn" type="button" data-source="blank">Draw</button>
+          <button class="btn" type="button" data-source="photo">Photo…</button>
+        </div>
+        <input type="file" id="photo-input" accept="image/*" hidden>
+      </div>
+      <div class="panel">
+        <h3><span class="step-no">2</span>What the model sees</h3>
+        <p>The same picture through the lens. This is all the model gets: views of a scrambled world.</p>
+        <canvas class="view" id="seen" width="320" height="320" aria-label="the picture scrambled by the lens"></canvas>
+        <p>The model learns from pairs: two slightly different views of the same scene must get similar descriptions.</p>
+      </div>
+      <div class="panel">
+        <h3><span class="step-no">3</span>Your unscrambling</h3>
+        <p>Turn the model's four knobs. We then rotate, stretch and slide the result for you, but never bend it.</p>
+        <canvas class="view" id="attempt" width="320" height="320" aria-label="the picture as the knobs unscramble it"></canvas>
+        <div class="knobs" id="knobs"></div>
+      </div>
+    </div>
+    <div class="score"><span>Recovered</span><b id="attempt-score">0 %</b><span class="muted">of the hidden world, R²(h → z)</span></div>
+    <div class="meter" aria-hidden="true"><div id="attempt-meter"></div></div>
+    <p class="message" id="attempt-message"></p>
+    <div class="actions"><button class="btn primary" type="button" id="let-model">Let the model turn the knobs (SIGReg)</button><button class="btn" type="button" id="reset-knobs">Reset the knobs</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="race-title">
+    <div class="card-head"><h2 id="race-title">The race: three ways to train</h2><span>one real run each, authors' code, 20 000 steps</span></div>
+    <div class="race-head">
+      <button class="btn" id="race-play" type="button" aria-pressed="false">▶ Start the race</button>
+      <div>
+        <input type="range" id="race-time" min="0" max="1000" step="1" value="0" aria-label="training step">
+        <div class="timeline-labels"><span>start</span><span id="race-step">step 0</span><span>end</span></div>
+      </div>
+      <span class="muted small">your picture from above</span>
+    </div>
+    <div class="trio" id="racers"></div>
+    <svg class="chart" id="race-chart" viewBox="0 0 960 230" role="img" aria-label="share of the hidden world recovered against training step, one line per method"></svg>
+    <p class="foot">SIGReg (LeJEPA) and VICReg ask the descriptions of a whole batch to spread out like a bell curve. InfoNCE asks the model to tell each scene apart from the 255 others in its batch, with a fixed sense of "close". With 2 hidden numbers that sense does not fit, and InfoNCE keeps a bend.</p>
+  </section>
+
+  <section class="card" aria-labelledby="scale-title">
+    <div class="card-head"><h2 id="scale-title">With more hidden numbers</h2><span>our reproduction of the paper's Table 1, 5 runs each</span></div>
+    <p class="small" style="margin:0">Real worlds have many more than two hidden numbers, and nobody can draw them. The paper's question is which method keeps unscrambling as their count N grows. Share of the hidden world recovered, R²(h → z), batch of 256 scenes:</p>
+    <table class="scale-table" id="scale"></table>
+    <p class="foot">Green: at least 99.9 % recovered. Red: below 90 %. InfoNCE does best around N = 16, where its fixed sense of "close" happens to suit the data. At N = 4 096 even SIGReg needs bigger batches (1 024 scenes instead of 256) to see enough of the world at once.</p>
+  </section>
+
+  <p class="foot">Everything above runs in your browser; your picture never leaves it. With 2 hidden numbers, the authors' lens (a RealNVP network, seed 0) and their matched encoder each hold four numbers, so the page computes both exactly, pixel by pixel. The race replays the encoder's four numbers recorded every 10 steps by <code>world.py</code> while it trained with the authors' unmodified code (<a href="https://github.com/klindtlab/lejepa-identifiability" target="_blank" rel="noopener">klindtlab/lejepa-identifiability</a>, commit de7503f): the Table 1 setting with 2 hidden numbers, seed 0, first of three candidates, batch 256, on a CPU. "Recovered" is R²(h → z) of the best affine map h → z (rotate, stretch, slide), fitted on 10 000 fresh points for the race and on 3 000 points in your browser for the game. Your picture fills the square from −2.5 to 2.5 in each hidden number, where 99 % of the training data lies. Full reproduction: <a href="https://huggingface.co/spaces/LucasBeziers/lejepa-table1-repro" target="_blank" rel="noopener">LucasBeziers/lejepa-table1-repro</a>.</p>
+</main>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const COLOR = { SIGReg: '#2d5bff', VICReg: '#d6246e', InfoNCE: '#d18a00' };
+const DASH = { SIGReg: '', VICReg: '7 4', InfoNCE: '2 3' };
+const HALF_WIDTH = 2.5;            // the picture covers z in [-2.5, 2.5]^2
+const VIEW_MARGIN = 1.12;          // the unscrambled views show a little more than the picture
+const SOURCE_SIZE = 320;           // pixels of the hidden-world canvas
+const VIEW_SIZE = 320;             // pixels of every rendered view
+const BACKGROUND = [243, 242, 236]; // --paper
+const KNOB_RANGE = 3;
+const FIT_POINTS = 3000;
+const FIT_SEED = 7;
+const RACE_SECONDS = 14;
+const RECORD_EVERY_STEPS = 10;
+const LAST_STEP = 20000;
+const MIXING = DATA.mixing_weights;
+const FILMS = Object.fromEntries(DATA.films.map((film) => [film.paper_objective_name, film]));
+
+// ---------- the authors' N = 2 lens and encoder, written with scalars ----------
+function mix(a, b, weights) {      // coupling layers in order: the lens g, or the inverse of an encoder
+  for (let i = 0; i < weights.length; i += 1) {
+    if (i % 2 === 0) b += Math.tanh(a * weights[i]); else a += Math.tanh(b * weights[i]);
+  }
+  return [a, b];
+}
+function encode(a, b, weights) {   // the matched encoder f, or the inverse of the lens
+  for (let i = weights.length - 1; i >= 0; i -= 1) {
+    if (i % 2 === 0) b -= Math.tanh(a * weights[i]); else a -= Math.tanh(b * weights[i]);
+  }
+  return [a, b];
+}
+
+// ---------- best affine map h -> z and its R2, as in the paper's probe ----------
+function seededNormals(count, seed) {
+  let state = seed >>> 0;
+  const uniform = () => {
+    state = (state + 0x6D2B79F5) >>> 0; let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+  };
+  const points = [];
+  for (let i = 0; i < count; i += 1) {
+    const radius = Math.sqrt(-2 * Math.log(uniform())); const angle = 2 * Math.PI * uniform();
+    points.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
+  }
+  return points;
+}
+const FIT_LATENTS = seededNormals(FIT_POINTS, FIT_SEED);
+const FIT_OBSERVATIONS = FIT_LATENTS.map(([a, b]) => mix(a, b, MIXING));
+
+function solve3(matrix, vector) {  // Gauss-Jordan elimination with partial pivoting, 3 x 3
+  const m = matrix.map((row, i) => [...row, vector[i]]);
+  for (let col = 0; col < 3; col += 1) {
+    let pivot = col;
+    for (let r = col + 1; r < 3; r += 1) if (Math.abs(m[r][col]) > Math.abs(m[pivot][col])) pivot = r;
+    [m[col], m[pivot]] = [m[pivot], m[col]];
+    for (let r = 0; r < 3; r += 1) {
+      if (r === col) continue;
+      const factor = m[r][col] / m[col][col];
+      for (let c = col; c < 4; c += 1) m[r][c] -= factor * m[col][c];
+    }
+  }
+  return m.map((row, i) => row[3] / row[i]);
+}
+function fitAffine(weights) {
+  const gram = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; const right = [[0, 0, 0], [0, 0, 0]];
+  const codes = FIT_OBSERVATIONS.map(([a, b]) => encode(a, b, weights));
+  codes.forEach(([h0, h1], i) => {
+    const row = [h0, h1, 1];
+    for (let r = 0; r < 3; r += 1) {
+      for (let c = 0; c < 3; c += 1) gram[r][c] += row[r] * row[c];
+      right[0][r] += row[r] * FIT_LATENTS[i][0]; right[1][r] += row[r] * FIT_LATENTS[i][1];
+    }
+  });
+  const columnA = solve3(gram, right[0]); const columnB = solve3(gram, right[1]);
+  const affine = [columnA[0], columnB[0], columnA[1], columnB[1], columnA[2], columnB[2]];
+  const mean = [0, 0];
+  FIT_LATENTS.forEach(([a, b]) => { mean[0] += a / FIT_POINTS; mean[1] += b / FIT_POINTS; });
+  let residual = 0; let total = 0;
+  codes.forEach(([h0, h1], i) => {
+    const [za, zb] = FIT_LATENTS[i];
+    const pa = h0 * affine[0] + h1 * affine[2] + affine[4]; const pb = h0 * affine[1] + h1 * affine[3] + affine[5];
+    residual += (za - pa) ** 2 + (zb - pb) ** 2; total += (za - mean[0]) ** 2 + (zb - mean[1]) ** 2;
+  });
+  return { affine, r2: 1 - residual / total };
+}
+
+// ---------- the hidden world: a canvas the visitor can change ----------
+const world = $('world');
+const worldContext = world.getContext('2d', { willReadFrequently: true });
+let worldPixels = null;
+
+function paintPreset(name) {
+  const c = worldContext; const s = SOURCE_SIZE;
+  c.save(); c.fillStyle = '#ffffff'; c.fillRect(0, 0, s, s);
+  if (name === 'smiley') {
+    for (let i = 0; i < 10; i += 1) for (let j = 0; j < 10; j += 1) { c.fillStyle = (i + j) % 2 ? '#e6ecff' : '#ffffff'; c.fillRect(i * s / 10, j * s / 10, s / 10, s / 10); }
+    c.strokeStyle = '#111111'; c.lineWidth = 3;
+    for (let i = 0; i <= 10; i += 1) { c.beginPath(); c.moveTo(i * s / 10, 0); c.lineTo(i * s / 10, s); c.moveTo(0, i * s / 10); c.lineTo(s, i * s / 10); c.stroke(); }
+    c.fillStyle = '#ffd88a'; c.lineWidth = 6;
+    c.beginPath(); c.arc(s / 2, s / 2, s * 0.32, 0, 2 * Math.PI); c.fill(); c.stroke();
+    c.fillStyle = '#111111';
+    c.beginPath(); c.arc(s * 0.4, s * 0.42, s * 0.035, 0, 2 * Math.PI); c.fill();
+    c.beginPath(); c.arc(s * 0.6, s * 0.42, s * 0.035, 0, 2 * Math.PI); c.fill();
+    c.beginPath(); c.arc(s / 2, s * 0.5, s * 0.18, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (name === 'rainbow') {
+    for (let y = 0; y < s; y += 4) for (let x = 0; x < s; x += 4) {
+      const angle = Math.atan2(y - s / 2, x - s / 2); const radius = Math.hypot(x - s / 2, y - s / 2) / (s / 2);
+      c.fillStyle = `hsl(${(angle * 180) / Math.PI + 180}, 85%, ${Math.floor(radius * 6) % 2 ? 55 : 68}%)`; c.fillRect(x, y, 4, 4);
+    }
+  } else if (name === 'text') {
+    c.fillStyle = '#b8c9ff'; c.fillRect(0, 0, s, s / 2); c.fillStyle = '#ffd88a'; c.fillRect(0, s / 2, s, s / 2);
+    c.fillStyle = '#111111'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `800 ${s * 0.2}px Archivo, sans-serif`;
+    c.fillText('HELLO', s / 2, s * 0.27); c.fillText('WORLD', s / 2, s * 0.73);
+  }
+  c.restore();
+  captureWorld();
+}
+function paintImage(source, width, height) {
+  const scale = Math.max(SOURCE_SIZE / width, SOURCE_SIZE / height);
+  worldContext.drawImage(source, (SOURCE_SIZE - width * scale) / 2, (SOURCE_SIZE - height * scale) / 2, width * scale, height * scale);
+  captureWorld();
+}
+function captureWorld() { worldPixels = worldContext.getImageData(0, 0, SOURCE_SIZE, SOURCE_SIZE).data; requestRender({ worldChanged: true }); }
+
+function selectSource(name) {
+  for (const button of $('sources').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.source === name));
+  if (name === 'photo') $('photo-input').click();
+  else paintPreset(name);
+}
+$('sources').addEventListener('click', (event) => { const button = event.target.closest('button'); if (button) selectSource(button.dataset.source); });
+$('photo-input').addEventListener('change', (event) => {
+  const file = event.target.files[0]; if (!file) return;
+  const image = new Image();
+  image.onload = () => { paintImage(image, image.width, image.height); URL.revokeObjectURL(image.src); };
+  image.src = URL.createObjectURL(file);
+});
+const BRUSH_WIDTH = 18;
+let lastPoint = null; // previous pointer position while drawing, null when the pen is up
+function pointerPosition(event) {
+  const box = world.getBoundingClientRect();
+  return { x: ((event.clientX - box.left) / box.width) * SOURCE_SIZE, y: ((event.clientY - box.top) / box.height) * SOURCE_SIZE };
+}
+// Draw a round-capped segment from the previous pointer position, so fast strokes stay continuous.
+function drawTo(event) {
+  const point = pointerPosition(event);
+  // Browsers skip zero-length strokes, so a click (no previous point) is painted as a disc.
+  if (lastPoint) {
+    worldContext.strokeStyle = '#2d5bff'; worldContext.lineWidth = BRUSH_WIDTH; worldContext.lineCap = 'round'; worldContext.lineJoin = 'round';
+    worldContext.beginPath(); worldContext.moveTo(lastPoint.x, lastPoint.y); worldContext.lineTo(point.x, point.y); worldContext.stroke();
+  } else {
+    worldContext.fillStyle = '#2d5bff'; worldContext.beginPath(); worldContext.arc(point.x, point.y, BRUSH_WIDTH / 2, 0, 2 * Math.PI); worldContext.fill();
+  }
+  lastPoint = point;
+  captureWorld();
+}
+function endStroke() { lastPoint = null; }
+world.addEventListener('pointerdown', (event) => { world.setPointerCapture(event.pointerId); lastPoint = null; drawTo(event); });
+world.addEventListener('pointermove', (event) => { if (lastPoint) drawTo(event); });
+world.addEventListener('pointerup', endStroke);
+world.addEventListener('pointercancel', endStroke);
+
+// ---------- rendering: every pixel is traced back to the hidden world ----------
+function sampleWorld(za, zb, out, offset) {
+  const px = ((za + HALF_WIDTH) / (2 * HALF_WIDTH)) * SOURCE_SIZE; const py = ((HALF_WIDTH - zb) / (2 * HALF_WIDTH)) * SOURCE_SIZE;
+  out[offset + 3] = 255;
+  if (!(px >= 0 && px < SOURCE_SIZE && py >= 0 && py < SOURCE_SIZE)) { [out[offset], out[offset + 1], out[offset + 2]] = BACKGROUND; return; }
+  const source = ((py | 0) * SOURCE_SIZE + (px | 0)) * 4;
+  out[offset] = worldPixels[source]; out[offset + 1] = worldPixels[source + 1]; out[offset + 2] = worldPixels[source + 2];
+}
+const SEEN_BOX = (() => {  // a frame that holds the whole scrambled picture
+  let lo = [Infinity, Infinity]; let hi = [-Infinity, -Infinity];
+  for (let t = -1; t <= 1.0001; t += 0.02) for (const [a, b] of [[t, -1], [t, 1], [-1, t], [1, t]]) {
+    const [xa, xb] = mix(a * HALF_WIDTH, b * HALF_WIDTH, MIXING);
+    lo = [Math.min(lo[0], xa), Math.min(lo[1], xb)]; hi = [Math.max(hi[0], xa), Math.max(hi[1], xb)];
+  }
+  return { center: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2], half: Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 0.53 };
+})();
+function renderSeen(canvas) {
+  const context = canvas.getContext('2d'); const image = context.createImageData(VIEW_SIZE, VIEW_SIZE);
+  for (let j = 0; j < VIEW_SIZE; j += 1) for (let i = 0; i < VIEW_SIZE; i += 1) {
+    const xa = SEEN_BOX.center[0] + (((i + 0.5) / VIEW_SIZE) * 2 - 1) * SEEN_BOX.half;
+    const xb = SEEN_BOX.center[1] - (((j + 0.5) / VIEW_SIZE) * 2 - 1) * SEEN_BOX.half;
+    const [za, zb] = encode(xa, xb, MIXING);
+    sampleWorld(za, zb, image.data, (j * VIEW_SIZE + i) * 4);
+  }
+  context.putImageData(image, 0, 0);
+}
+function renderUnderstood(canvas, weights, affine) {
+  // shown point u = h L + t, so h = (u - t) L^-1, x = f^-1(h), z = g^-1(x)
+  const [l00, l01, l10, l11, t0, t1] = affine; const determinant = l00 * l11 - l01 * l10;
+  const context = canvas.getContext('2d'); const image = context.createImageData(VIEW_SIZE, VIEW_SIZE);
+  for (let j = 0; j < VIEW_SIZE; j += 1) for (let i = 0; i < VIEW_SIZE; i += 1) {
+    const ua = (((i + 0.5) / VIEW_SIZE) * 2 - 1) * HALF_WIDTH * VIEW_MARGIN - t0;
+    const ub = (1 - ((j + 0.5) / VIEW_SIZE) * 2) * HALF_WIDTH * VIEW_MARGIN - t1;
+    const h0 = (ua * l11 - ub * l10) / determinant; const h1 = (ub * l00 - ua * l01) / determinant;
+    const [xa, xb] = mix(h0, h1, weights);
+    const [za, zb] = encode(xa, xb, MIXING);
+    sampleWorld(za, zb, image.data, (j * VIEW_SIZE + i) * 4);
+  }
+  context.putImageData(image, 0, 0);
+}
+
+// ---------- the game ----------
+const START_WEIGHTS = FILMS.SIGReg.snapshots[0].encoder_weights;
+let knobWeights = [...START_WEIGHTS];
+let modelTimer = null;
+let modelMessage = null; // what SIGReg's replay last said, kept until the knobs move again
+const knobInputs = knobWeights.map((weight, index) => {
+  const label = document.createElement('label'); label.textContent = `Knob ${index + 1}`; label.htmlFor = `knob-${index}`;
+  const input = document.createElement('input');
+  Object.assign(input, { type: 'range', id: `knob-${index}`, min: -KNOB_RANGE, max: KNOB_RANGE, step: 0.01 });
+  const output = document.createElement('output'); output.htmlFor = input.id;
+  input.addEventListener('input', () => { stopModel(); modelMessage = null; knobWeights[index] = Number(input.value); requestRender(); });
+  $('knobs').append(label, input, output);
+  return { input, output };
+});
+function percent(r2) {
+  const share = r2 * 100;
+  return share >= 99.9 ? `${(Math.floor(share * 1000) / 1000).toFixed(3)} %` : `${share.toFixed(1)} %`;
+}
+function attemptMessage(r2) {
+  if (r2 >= 0.9999) return 'Unscrambled! The lens is undone: only a rotation or a stretch separates you from the hidden world.';
+  if (r2 >= 0.99) return 'Very close, but a slight bend remains. The model gets past 99.99 %.';
+  if (r2 >= 0.95) return 'Getting there. The model has the same four knobs and never sees the picture.';
+  return 'Scrambled. Each knob undoes one layer of the lens, and they interact: that is what makes it hard.';
+}
+function renderGame() {
+  const { affine, r2 } = fitAffine(knobWeights);
+  renderUnderstood($('attempt'), knobWeights, affine);
+  knobInputs.forEach(({ input, output }, index) => {
+    input.value = knobWeights[index]; output.value = knobWeights[index].toFixed(2);
+    input.style.setProperty('--fill', `${((knobWeights[index] + KNOB_RANGE) / (2 * KNOB_RANGE)) * 100}%`);
+  });
+  $('attempt-score').textContent = percent(r2);
+  $('attempt-meter').style.width = `${Math.max(0, (r2 - 0.8) / 0.2) * 100}%`;
+  $('attempt-message').textContent = modelMessage ?? attemptMessage(r2);
+}
+function stopModel() { clearInterval(modelTimer); modelTimer = null; }
+$('let-model').addEventListener('click', () => {
+  stopModel();
+  const snapshots = FILMS.SIGReg.snapshots; let index = 0;
+  modelTimer = setInterval(() => {
+    index = Math.min(snapshots.length - 1, index + Math.max(1, Math.floor(index / 40)));
+    knobWeights = [...snapshots[index].encoder_weights];
+    modelMessage = `SIGReg is training, step ${Math.min(snapshots[index].step, LAST_STEP).toLocaleString('en-US')}. It only ever compares pairs of scrambled views.`;
+    if (index === snapshots.length - 1) {
+      stopModel();
+      modelMessage = `SIGReg turned the knobs by itself, from pairs of scrambled views only, and unscrambled your picture. It set every knob to about 2.00: the lens's own four numbers, run backwards. Nobody told it.`;
+    }
+    requestRender();
+  }, 40);
+});
+$('reset-knobs').addEventListener('click', () => { stopModel(); modelMessage = null; knobWeights = [...START_WEIGHTS]; requestRender(); });
+
+// ---------- the race ----------
+const racers = Object.keys(COLOR).map((name) => {
+  const panel = document.createElement('div'); panel.className = 'panel racer';
+  panel.innerHTML = `<h3><span class="key" style="border-color:${COLOR[name]}"></span>${name}</h3>
+    <canvas class="view" width="${VIEW_SIZE}" height="${VIEW_SIZE}" aria-label="your picture as ${name} unscrambles it"></canvas>
+    <div class="score"><b>0 %</b><span class="muted">recovered</span></div>`;
+  $('racers').appendChild(panel);
+  return { name, canvas: panel.querySelector('canvas'), score: panel.querySelector('b') };
+});
+// The slider runs on the square root of the step: most of the unscrambling happens early.
+const stepAt = (position) => Math.round(LAST_STEP * position * position);
+const snapshotAt = (film, step) => film.snapshots[Math.min(film.snapshots.length - 1, Math.round(step / RECORD_EVERY_STEPS))];
+let raceTimer = null;
+function renderRace() {
+  const position = Number($('race-time').value) / 1000; const step = stepAt(position);
+  $('race-time').style.setProperty('--fill', `${position * 100}%`);
+  $('race-step').textContent = `step ${step.toLocaleString('en-US')}`;
+  for (const racer of racers) {
+    const snapshot = snapshotAt(FILMS[racer.name], step);
+    renderUnderstood(racer.canvas, snapshot.encoder_weights, snapshot.affine_map);
+    racer.score.textContent = percent(snapshot.r2_h_to_z);
+  }
+  moveChartCursor(step);
+}
+function setRacing(isRacing) {
+  cancelAnimationFrame(raceTimer); raceTimer = null;
+  $('race-play').setAttribute('aria-pressed', String(isRacing));
+  $('race-play').textContent = isRacing ? '❚❚ Pause' : '▶ Start the race';
+  if (!isRacing) return;
+  if (Number($('race-time').value) >= 1000) $('race-time').value = 0;
+  let last = performance.now();
+  const tick = (now) => {
+    const value = Math.min(1000, Number($('race-time').value) + ((now - last) / 1000) * (1000 / RACE_SECONDS)); last = now;
+    $('race-time').value = value; renderRace();
+    if (value >= 1000) { setRacing(false); return; }
+    raceTimer = requestAnimationFrame(tick);
+  };
+  raceTimer = requestAnimationFrame(tick);
+}
+$('race-play').addEventListener('click', () => setRacing(raceTimer === null));
+$('race-time').addEventListener('input', () => { setRacing(false); renderRace(); });
+
+// ---------- recovered share against step ----------
+const CHART = { width: 960, height: 230, left: 72, right: 96, top: 12, bottom: 46, low: 80, high: 100 };
+function el(tag, attributes, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+const chartX = (step) => CHART.left + Math.sqrt(Math.min(step, LAST_STEP) / LAST_STEP) * (CHART.width - CHART.left - CHART.right);
+const chartY = (share) => CHART.top + (1 - (Math.max(CHART.low, share) - CHART.low) / (CHART.high - CHART.low)) * (CHART.height - CHART.top - CHART.bottom);
+let chartCursor = null;
+function drawChart() {
+  const svg = $('race-chart');
+  for (const share of [80, 85, 90, 95, 100]) {
+    el('line', { x1: CHART.left, x2: CHART.width - CHART.right, y1: chartY(share), y2: chartY(share), stroke: '#d9d6ca', 'stroke-width': 1 }, svg);
+    el('text', { x: CHART.left - 8, y: chartY(share) + 4, 'text-anchor': 'end' }, svg).textContent = `${share} %`;
+  }
+  for (const step of [0, 500, 2000, 5000, 10000, 20000]) {
+    el('text', { x: chartX(step), y: CHART.height - CHART.bottom + 16, 'text-anchor': 'middle' }, svg).textContent = step.toLocaleString('en-US');
+  }
+  el('text', { class: 'axis-title', x: (CHART.left + CHART.width - CHART.right) / 2, y: CHART.height - 6, 'text-anchor': 'middle' }, svg).textContent = 'Training step (optimizer updates, square-root scale)';
+  el('text', { class: 'axis-title', transform: `translate(16 ${(CHART.top + CHART.height - CHART.bottom) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, svg).textContent = 'Recovered, R²(h → z), %';
+  const labelOffset = { SIGReg: -4, VICReg: 12, InfoNCE: 4 };
+  for (const name of Object.keys(COLOR)) {
+    const snapshots = FILMS[name].snapshots;
+    const points = snapshots.map((s) => `${chartX(s.step).toFixed(1)},${chartY(s.r2_h_to_z * 100).toFixed(1)}`);
+    el('polyline', { points: points.join(' '), fill: 'none', stroke: COLOR[name], 'stroke-width': 2, 'stroke-dasharray': DASH[name] }, svg);
+    const last = snapshots[snapshots.length - 1];
+    el('text', { class: 'label', x: CHART.width - CHART.right + 8, y: chartY(last.r2_h_to_z * 100) + labelOffset[name] }, svg).textContent = name;
+  }
+  chartCursor = el('line', { y1: CHART.top, y2: CHART.height - CHART.bottom, stroke: '#111111', 'stroke-width': 1.5 }, svg);
+}
+function moveChartCursor(step) { chartCursor.setAttribute('x1', chartX(step)); chartCursor.setAttribute('x2', chartX(step)); }
+
+// ---------- Table 1 at larger N ----------
+function scaleTable() {
+  const header = `<tr><th>Hidden numbers N</th>${DATA.scale.map((row) => `<th>${row.latent_dim.toLocaleString('en-US')}</th>`).join('')}</tr>`;
+  const rows = Object.keys(COLOR).map((name) => {
+    const cells = DATA.scale.map((row) => {
+      const value = row[name]; const tone = value >= 0.999 ? 'pass' : value < 0.9 ? 'fail' : '';
+      const shown = value >= 0.999 ? (Math.floor(value * 1e4) / 100).toFixed(2) : (value * 100).toFixed(0);
+      return `<td class="${tone}">${shown} %</td>`;
+    }).join('');
+    return `<tr><td><span class="key" style="border-color:${COLOR[name]}"></span>${name}</td>${cells}</tr>`;
+  }).join('');
+  $('scale').innerHTML = header + rows;
+}
+
+// ---------- one render per animation frame ----------
+// A new picture redraws every view; a knob only redraws the game.
+let renderPending = false;
+let isWorldChanged = false;
+function requestRender({ worldChanged = false } = {}) {
+  isWorldChanged ||= worldChanged;
+  if (renderPending) return;
+  renderPending = true;
+  requestAnimationFrame(() => {
+    renderPending = false;
+    renderGame();
+    if (isWorldChanged) { renderSeen($('seen')); if (raceTimer === null) renderRace(); }
+    isWorldChanged = false;
+  });
+}
+
+// ---------- hero: SIGReg unscrambling the current picture, on a loop ----------
+const HERO_PLAY_MS = 4500;
+const HERO_HOLD_MS = 1800;
+let heroStart = null;
+function heroFrame(now) {
+  heroStart ??= now;
+  const elapsed = (now - heroStart) % (HERO_PLAY_MS + HERO_HOLD_MS);
+  const position = Math.min(1, elapsed / HERO_PLAY_MS);
+  const step = stepAt(position);
+  if (worldPixels) {
+    const snapshot = snapshotAt(FILMS.SIGReg, step);
+    renderUnderstood($('hero-demo'), snapshot.encoder_weights, snapshot.affine_map);
+    $('hero-caption').textContent = `SIGReg training, step ${step.toLocaleString('en-US')}: ${percent(snapshot.r2_h_to_z)} recovered`;
+  }
+  setTimeout(() => requestAnimationFrame(heroFrame), 50);
+}
+requestAnimationFrame(heroFrame);
+
+drawChart();
+scaleTable();
+document.fonts.ready.then(() => paintPreset('smiley'));
+</script>
+</body>
+</html>

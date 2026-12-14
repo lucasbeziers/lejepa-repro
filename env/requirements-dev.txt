@@ -1,0 +1,6 @@
+# Tooling: tests, linter, compute launchers.
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.6
+huggingface_hub==2.6.0
+modal==1.6.4

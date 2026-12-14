@@ -1,0 +1,19 @@
+[project]
+name = "lejepa-table1-repro"
+version = "0.1.0"
+description = "Reproduction of Table 1 of 'When Does LeJEPA Learn a World Model?' (arXiv 2605.26379)"
+requires-python = ">=3.11,<3.12"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".cache", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["repro/tests"]
+addopts = "-q"
+markers = ["slow: trains an encoder with the upstream code (minutes on CPU)"]

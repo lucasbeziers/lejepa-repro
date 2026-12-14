@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeJEPA Table 1 reproduction</title>
+<link rel="stylesheet" href="bloc.css">
+<style>
+/* page layout only; colours, fonts, borders and shadows come from bloc.css tokens */
+.lead { font-size: var(--t-d4); line-height: 1.45; max-width: 75ch; }
+.claim { font: 600 var(--t-d4)/1.45 var(--f-body); border-left: 4px solid var(--ink); padding-left: var(--s3); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.criteria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.criteria .metric { display: flex; flex-direction: column; gap: var(--s1); }
+.criteria ul { margin: var(--s1) 0 0; padding-left: 16px; font-size: var(--t-label); }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 500 11px var(--f-body); fill: var(--muted); }
+.chart .label { font-weight: 700; fill: var(--ink); }
+.chart .axis { stroke: var(--ink); stroke-width: 1.5; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .threshold { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.chart .series { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.chart .axis-title { font: 600 12px var(--f-body); fill: var(--ink); }
+.chart .paper { fill: var(--white); stroke: var(--muted); stroke-width: 1.5; }
+.chart .highlight { fill: #2d5bff; stroke: var(--ink); stroke-width: 2; }
+.chart .hit { fill: transparent; }
+.chart-wrap { position: relative; }
+.tooltip { position: absolute; pointer-events: none; z-index: 10; padding: var(--s2) var(--s3); background: var(--white); border: var(--bw) solid var(--ink); border-radius: var(--r); box-shadow: var(--sh); font-size: var(--t-label); white-space: nowrap; }
+.legend svg { vertical-align: middle; margin-right: var(--s1); }
+.table td small { display: block; color: var(--muted); font-size: var(--t-label); }
+.table-scroll { overflow-x: auto; }
+.controls { display: flex; gap: var(--s3); align-items: end; flex-wrap: wrap; }
+.controls .field { width: 180px; }
+code, pre { font: 500 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { margin: 0; padding: var(--s3); background: var(--paper); border-radius: var(--r); overflow-x: auto; }
+.dev li { margin-bottom: var(--s2); }
+.dev { margin: 0; padding-left: 18px; }
+[hidden] { display: none !important; }
+.tabs { position: sticky; top: 0; z-index: 5; }
+@media (max-width: 900px) { .grid2, .grid3, .criteria { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="4" fill="var(--sel)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M7 24 L13 18 L19 20 L25 8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+      <h1>LeJEPA Table 1, reproduced</h1>
+    </div>
+    <span class="muted small">arXiv <a href="https://arxiv.org/abs/2605.26379" target="_blank" rel="noopener">2605.26379</a> · Klindt, LeCun, Balestriero</span>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button type="button" data-tab="verdict">Verdict</button>
+    <button type="button" data-tab="recovery">Recovery · Table 1</button>
+    <button type="button" data-tab="batch">Batch budget</button>
+    <button type="button" data-tab="curves">Training curves</button>
+    <button type="button" data-tab="contracts">Contracts</button>
+    <button type="button" data-tab="method">Method · rerun</button>
+  </nav>
+
+  <div class="stack" data-panel="verdict">
+  <!-- 1. verdict -->
+  <section class="card" aria-labelledby="verdict-title">
+    <div class="card-head pale"><h2 id="verdict-title">Verdict</h2><span id="verdict-scale"></span></div>
+    <div class="metrics" id="verdict-tiles"></div>
+    <p class="lead" id="verdict-text"></p>
+  </section>
+
+  <!-- 2. claim -->
+  <section class="card" aria-labelledby="claim-title">
+    <div class="card-head"><h2 id="claim-title">The claim we tested</h2><span>official claim card, verbatim</span></div>
+    <p class="claim" id="claim"></p>
+    <p class="muted"><b>Task:</b> <span id="task"></span></p>
+    <p class="muted small">Source: Table 1 of the paper. Code: the authors' repository
+      <a href="https://github.com/klindtlab/lejepa-identifiability" target="_blank" rel="noopener">klindtlab/lejepa-identifiability</a>
+      at commit <code id="upstream-commit"></code>, run unmodified. Data: synthetic Gaussian latents z, a fixed random
+      RealNVP mixing x = g(z), and an encoder h = f(x) trained on positive pairs. R²(h → z) near 1 means the encoder
+      recovered the latents up to a linear map.</p>
+  </section>
+
+  <!-- 3. criteria -->
+  <section class="card" aria-labelledby="criteria-title">
+    <div class="card-head"><h2 id="criteria-title">Criteria, fixed before the runs</h2><span>repro/config/criteria.json</span></div>
+    <div class="criteria" id="criteria"></div>
+  </section>
+
+  </div>
+
+  <div class="stack" data-panel="recovery" hidden>
+  <!-- 4. main curve -->
+  <section class="card" aria-labelledby="recovery-title">
+    <div class="card-head"><h2 id="recovery-title">Recovery against latent dimension</h2><span>1 − R²(h → z), seed mean, batch 256</span></div>
+    <p class="muted">Lower is better; the dotted line is R² = 0.999. Filled markers are our runs, hollow markers the paper's Table 1. The blue point is SIGReg at N = 4096 with batch 1024.</p>
+    <div class="legend" id="recovery-legend"></div>
+    <div class="chart-wrap" id="recovery-chart"></div>
+  </section>
+
+  <!-- 5. table 1 -->
+  <section class="card" aria-labelledby="table1-title">
+    <div class="card-head"><h2 id="table1-title">Table 1: paper and obtained</h2><span>mean ± std (np.std, ddof 0), truncated like the paper</span></div>
+    <div class="table-scroll"><table class="table" id="table1"></table></div>
+    <p class="muted small">Mixing pools the 15 runs of each N (3 objectives × 5 seeds), as the authors' script does. For N ≤ 32 each seed keeps the lowest-loss of K = 3 encoders. For N > 1250 the values use the paper's 8N-point evaluation set (App. H.10); the authors' code evaluates on 10 000 points, see deviations.</p>
+  </section>
+
+  </div>
+
+  <div class="stack" data-panel="batch" hidden>
+  <!-- 6. batch -->
+  <section class="card" aria-labelledby="batch-title">
+    <div class="card-head"><h2 id="batch-title">Batch budget at high dimension</h2><span>1 − R²(h → z), seeds 0, 1, 2 at every batch size</span></div>
+    <p class="muted">The paper reports that batch 1024 rescues SIGReg at N = 4096 but did not determine the transition batch size. InfoNCE stops at batch 512: batch 1024 at N = 4096 runs out of memory on a 40 GB A100.</p>
+    <div class="legend" id="batch-legend"></div>
+    <div class="grid2" id="batch-charts"></div>
+    <div class="table-scroll"><table class="table" id="table9"></table></div>
+  </section>
+
+  </div>
+
+  <div class="stack" data-panel="curves" hidden>
+  <!-- 7. objective curves -->
+  <section class="card" aria-labelledby="curves-title">
+    <div class="card-head"><h2 id="curves-title">Objective curves during training</h2><span>logged by the authors' engine, mean over the 5 seeds</span></div>
+    <div class="controls">
+      <label class="field"><span>Latent dimension N</span><select id="curve-dim"></select></label>
+      <div class="legend" id="curve-legend"></div>
+    </div>
+    <div class="grid2">
+      <div><p class="small"><b>1 − R²(h → z)</b> on the authors' 10 000-point evaluation set (R² is unitless; 1 − R² is the share of the latents a linear map cannot recover)</p><div class="chart-wrap" id="curve-r2"></div></div>
+      <div><p class="small"><b>Alignment loss</b>: mean squared gap between each view's representation and the pair's average (squared representation units)</p><div class="chart-wrap" id="curve-align"></div></div>
+    </div>
+    <div class="grid3" id="curve-regularizers"></div>
+  </section>
+
+  </div>
+
+  <div class="stack" data-panel="contracts" hidden>
+  <!-- 8. contracts -->
+  <section class="card" aria-labelledby="contracts-title">
+    <div class="card-head"><h2 id="contracts-title">Pair, selection and probe contracts</h2><span id="contracts-status"></span></div>
+    <div class="grid3" id="contracts"></div>
+    <div class="table-scroll"><table class="table" id="held-out"></table></div>
+  </section>
+
+  </div>
+
+  <div class="stack" data-panel="method" hidden>
+  <!-- 9. deviations -->
+  <section class="card" aria-labelledby="deviations-title">
+    <div class="card-head"><h2 id="deviations-title">Where we differ from the paper or its code</h2></div>
+    <ul class="dev">
+      <li><b>Evaluation set for N &gt; 1250.</b> The paper uses 8N points (App. H.10); the code always uses 10 000. We retrain nothing: saved encoders are re-evaluated on 8N points with the authors' metric function. Both values are in the run files; at N = 4096 the 10 000-point R² is inflated, because an affine map with 4097 inputs fitted on only 10 000 points partly fits noise.</li>
+      <li><b>Training pairs.</b> The paper describes pairs (z, z′) with correlation ρ = 0.95 (App. H.3). The code trains on two views ρz + √(1 − ρ²)η of the same z, which are correlated ρ² ≈ 0.9025. We keep the code (it produced the paper's numbers); the pair contract measures it.</li>
+      <li><b>N = 2048 and 4096.</b> No configuration or script for them was ever published; we run the published configuration with <code>--N</code>.</li>
+      <li><b>Batch size and SIGReg slices.</b> The pinned code has no option for them. Our wrapper sets the batch size and passes <code>n_slices</code> to the authors' SIGReg class, without editing their code.</li>
+      <li><b>Seeds of the 3-seed runs.</b> The paper does not say which 3 seeds the batch-1024 rescue used; we use 0, 1, 2. The batch curves use the same seeds.</li>
+      <li><b>Hardware.</b> We asked Modal for A100-40GB GPUs; Modal placed some containers on A100 80GB PCIe cards instead (<span id="device-split"></span>). PyTorch 2.8; the authors' scripts target V100 GPUs. A run is bit-identical when repeated on the same GPU type, not across types, so the last digits can depend on the card a cell landed on (each cell records its own).</li>
+    </ul>
+  </section>
+
+  <!-- 10. resources -->
+  <section class="card" aria-labelledby="resources-title">
+    <div class="card-head"><h2 id="resources-title">Resources and how to rerun</h2></div>
+    <div class="metrics" id="resources"></div>
+    <p class="muted small" id="versions"></p>
+    <pre>git clone &lt;this Space&gt; &amp;&amp; cd lejepa-table1-repro
+./reproduce.sh analyze        # recompute every table, curve, contract and the verdict from our runs (CPU, minutes)
+./reproduce.sh train          # retrain the 374 trainings on a local GPU, then analyze them</pre>
+    <p class="muted small">Every run, failed ones included, with encoders, upstream result files and logs:
+      <a id="runs-link" target="_blank" rel="noopener">runs dataset</a>. Result files of this page: <code>results/</code>.
+      Agent trace of the whole reproduction: <a id="trace-link" target="_blank" rel="noopener">trace dataset</a>.</p>
+  </section>
+  </div>
+</main>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const OBJECTIVES = ['SIGReg', 'VICReg', 'InfoNCE'];
+const MODE_TO_NAME = { lejepa: 'SIGReg', whiten: 'VICReg', infonce: 'InfoNCE' };
+// One Bloc hue per objective (theme blue, magenta, amber; checked for colour-blind separation), with line style and
+// marker shape as a second cue and a label at the line end.
+const STYLE = {
+  SIGReg: { dash: '', marker: 'circle', color: '#2d5bff' },
+  VICReg: { dash: '7 4', marker: 'square', color: '#d6246e' },
+  InfoNCE: { dash: '2 3', marker: 'triangle', color: '#d18a00' },
+};
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+
+function el(tag, attributes = {}, parent) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function truncate(value, decimals) {
+  const factor = 10 ** decimals;
+  return (Math.floor(value * factor) / factor).toFixed(decimals);
+}
+
+function formatStd(std) {
+  if (std === null || std === undefined) return '—';
+  if (std === 0) return '0';
+  return std < 1e-3 ? std.toExponential(1) : std.toPrecision(2);
+}
+
+function marker(shape, x, y, size, className, parent) {
+  if (shape === 'square') return el('rect', { x: x - size, y: y - size, width: 2 * size, height: 2 * size, class: className }, parent);
+  if (shape === 'triangle') {
+    const h = size * 1.2;
+    return el('path', { d: `M${x} ${y - h}L${x + h} ${y + h * 0.8}L${x - h} ${y + h * 0.8}Z`, class: className }, parent);
+  }
+  return el('circle', { cx: x, cy: y, r: size, class: className }, parent);
+}
+
+function legend(container, entries) {
+  container.innerHTML = '';
+  for (const entry of entries) {
+    const item = document.createElement('span');
+    const svg = el('svg', { width: 34, height: 14, viewBox: '0 0 34 14' });
+    if (entry.line !== false) el('line', { x1: 1, y1: 7, x2: 33, y2: 7, stroke: entry.color || 'var(--ink)', 'stroke-width': 2.5, 'stroke-dasharray': entry.dash || '' }, svg);
+    const hollow = entry.markerClass === 'paper';
+    marker(entry.marker, 17, 7, 4, '', svg).setAttribute('style', hollow ? 'fill: var(--white); stroke: var(--muted); stroke-width: 1.5' : `fill: ${entry.color || 'var(--ink)'}; stroke: var(--white); stroke-width: 1`);
+    item.appendChild(svg);
+    item.append(entry.label);
+    container.appendChild(item);
+  }
+}
+
+function objectiveLegend(container, withPaper) {
+  const entries = OBJECTIVES.map((name) => ({ label: name, ...STYLE[name] }));
+  if (withPaper) entries.push({ label: 'paper', marker: 'circle', markerClass: 'paper', line: false });
+  legend(container, entries);
+}
+
+/* A line chart on log axes with a nearest-point tooltip.
+   series: [{ name, points: [{x, y, tip}], dash, marker, endLabel }]; extra: [{ x, y, tip, className, marker }] */
+function lineChart(container, { series, extra = [], xTicks, xFormat, yLog = true, yMin, yMax, threshold, xLog = true, width = 960, height = 320, xTitle, yTitle }) {
+  container.innerHTML = '';
+  const margin = { top: 12, right: 78, bottom: 52, left: 72 };
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, class: 'chart', role: 'img' });
+  const all = [...series.flatMap((s) => s.points), ...extra].filter((p) => Number.isFinite(p.y) && (!yLog || p.y > 0));
+  const xs = all.map((p) => p.x), ys = all.map((p) => p.y);
+  const tx = (v) => (xLog ? Math.log2(v) : v), ty = (v) => (yLog ? Math.log10(v) : v);
+  const x0 = tx(Math.min(...xs)), x1 = tx(Math.max(...xs));
+  let y0 = ty(yMin ?? Math.min(...ys)), y1 = ty(yMax ?? Math.max(...ys));
+  if (yLog) { y0 = Math.floor(y0); y1 = Math.ceil(y1); }
+  if (y0 === y1) { y0 -= 1; y1 += 1; }
+  const sx = (v) => margin.left + ((tx(v) - x0) / (x1 - x0 || 1)) * (width - margin.left - margin.right);
+  const sy = (v) => height - margin.bottom - ((ty(v) - y0) / (y1 - y0)) * (height - margin.top - margin.bottom);
+  const yTicks = [];
+  if (yLog) {
+    for (let e = y0; e <= y1; e += Math.max(1, Math.round((y1 - y0) / 6))) yTicks.push(10 ** e);
+    // Short log ranges get 2x and 5x ticks too, so a reader can still read values off the axis.
+    if (y1 - y0 <= 2) for (let e = y0; e < y1; e += 1) yTicks.push(2 * 10 ** e, 5 * 10 ** e);
+  }
+  else for (let i = 0; i <= 4; i += 1) yTicks.push(y0 + ((y1 - y0) * i) / 4);
+  for (const t of yTicks) {
+    el('line', { x1: margin.left, x2: width - margin.right, y1: sy(t), y2: sy(t), class: 'grid' }, svg);
+    el('text', { x: margin.left - 6, y: sy(t) + 4, 'text-anchor': 'end' }, svg).textContent = yLog ? logTickLabel(t) : t.toPrecision(2);
+  }
+  for (const t of xTicks) el('text', { x: sx(t), y: height - margin.bottom + 16, 'text-anchor': 'middle' }, svg).textContent = xFormat ? xFormat(t) : t;
+  el('line', { x1: margin.left, x2: width - margin.right, y1: height - margin.bottom, y2: height - margin.bottom, class: 'axis' }, svg);
+  el('line', { x1: margin.left, x2: margin.left, y1: margin.top, y2: height - margin.bottom, class: 'axis' }, svg);
+  if (xTitle) el('text', { x: (margin.left + width - margin.right) / 2, y: height - 8, 'text-anchor': 'middle', class: 'axis-title' }, svg).textContent = xTitle;
+  if (yTitle) {
+    const yCenter = (margin.top + height - margin.bottom) / 2;
+    el('text', { x: 14, y: yCenter, 'text-anchor': 'middle', class: 'axis-title', transform: `rotate(-90 14 ${yCenter})` }, svg).textContent = yTitle;
+  }
+  if (threshold && ty(threshold.y) >= y0 && ty(threshold.y) <= y1) {
+    el('line', { x1: margin.left, x2: width - margin.right, y1: sy(threshold.y), y2: sy(threshold.y), class: 'threshold' }, svg);
+    el('text', { x: width - margin.right + 4, y: sy(threshold.y) + 4 }, svg).textContent = threshold.label;
+  }
+  const hits = [], endLabels = [];
+  // Paper markers first and slightly larger, so they ring our filled markers instead of hiding them.
+  for (const s of [...series].sort((a, b) => Number(Boolean(b.paper)) - Number(Boolean(a.paper)))) {
+    const points = s.points.filter((p) => Number.isFinite(p.y) && (!yLog || p.y > 0));
+    if (!points.length) continue;
+    if (s.paper) {
+      for (const p of points) { marker(s.marker, sx(p.x), sy(p.y), 6.5, 'paper', svg); hits.push(p); }
+      continue;
+    }
+    el('path', { d: points.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x)} ${sy(p.y)}`).join(''), class: 'series', 'stroke-dasharray': s.dash, style: `stroke: ${s.color || 'var(--ink)'}` }, svg);
+    if (s.marker) for (const p of points) marker(s.marker, sx(p.x), sy(p.y), 4, 'series', svg).setAttribute('style', `fill: ${s.color || 'var(--ink)'}; stroke: var(--white); stroke-width: 1.5`);
+    hits.push(...points);
+    const last = points[points.length - 1];
+    if (s.endLabel !== false) endLabels.push({ x: sx(last.x) + 8, y: sy(last.y) + 4, text: s.name });
+  }
+  // End labels never overlap: sorted by height, each at least one line below the previous one.
+  endLabels.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < endLabels.length; i += 1) endLabels[i].y = Math.max(endLabels[i].y, endLabels[i - 1].y + 13);
+  for (const label of endLabels) el('text', { x: label.x, y: label.y, class: 'label' }, svg).textContent = label.text;
+  for (const p of extra) { marker(p.marker || 'circle', sx(p.x), sy(p.y), 5.5, p.className || 'highlight', svg); hits.push(p); }
+  container.appendChild(svg);
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.hidden = true;
+  container.appendChild(tooltip);
+  svg.addEventListener('mousemove', (event) => {
+    const box = svg.getBoundingClientRect();
+    const scale = width / box.width;
+    const mx = (event.clientX - box.left) * scale, my = (event.clientY - box.top) * scale;
+    let best = null, bestDistance = Infinity;
+    for (const p of hits) {
+      const d = Math.hypot(sx(p.x) - mx, sy(p.y) - my);
+      if (d < bestDistance) { bestDistance = d; best = p; }
+    }
+    if (!best || bestDistance > 40) { tooltip.hidden = true; return; }
+    tooltip.innerHTML = best.tip;
+    tooltip.hidden = false;
+    tooltip.style.left = `${sx(best.x) / scale + 12}px`;
+    tooltip.style.top = `${sy(best.y) / scale - 12}px`;
+  });
+  svg.addEventListener('mouseleave', () => { tooltip.hidden = true; });
+}
+
+function logTickLabel(value) {
+  if (value >= 1e-3 && value <= 1e4) return String(Number(value.toPrecision(1)));
+  const exponent = Math.floor(Math.log10(value) + 1e-9);
+  const mantissa = Math.round(value / 10 ** exponent);
+  return mantissa === 1 ? `1e${exponent}` : `${mantissa}e${exponent}`;
+}
+
+function comparisonFor(row, name) {
+  const pair = row.r2_h_to_z.find(([objective]) => MODE_TO_NAME[objective] === name);
+  return pair ? pair[1] : null;
+}
+
+function renderVerdict() {
+  const verdict = DATA.verdict;
+  const tiles = $('verdict-tiles');
+  const passing = verdict.checks.filter((c) => c.is_passing).length;
+  const word = { verified: 'Verified', falsified: 'Falsified', inconclusive: 'Inconclusive' }[verdict.verdict];
+  tiles.innerHTML = `
+    <div class="metric key"><div class="metric-label">Verdict</div><div class="metric-value">${word}</div>
+      <div class="metric-sub">${passing} of ${verdict.checks.length} criteria hold</div></div>
+    <div class="metric"><div class="metric-label">Trainings</div><div class="metric-value">${DATA.resources.groups.reduce((n, g) => n + g.trainings, 0)}</div>
+      <div class="metric-sub">${verdict.cells} cells, every K = 3 candidate kept</div></div>
+    <div class="metric"><div class="metric-label">Independent probe</div><div class="metric-value">${DATA.contracts.probe.agreeing_encoders} / ${DATA.contracts.probe.audited_encoders}</div>
+      <div class="metric-sub">encoders within 1e-6 of the authors' R²</div></div>
+    <div class="metric"><div class="metric-label">GPU</div><div class="metric-value">${DATA.resources.container_gpu_hours ? DATA.resources.container_gpu_hours.toFixed(1) + ' h' : '—'}</div>
+      <div class="metric-sub">A100 GPUs on Modal</div></div>`;
+  $('verdict-text').textContent = DATA.verdict_text;
+}
+
+function renderCriteria() {
+  $('criteria').innerHTML = DATA.verdict.checks.map((check) => `
+    <div class="metric ${check.is_passing ? 'good' : 'danger'}">
+      <div class="metric-label">${check.criterion_id} · ${check.is_passing ? 'holds' : 'fails'}</div>
+      <div class="metric-value">${check.is_passing ? '✓' : '✕'}</div>
+      <div class="small">${check.statement}</div>
+      <ul class="muted">${check.evidence.map((e) => `<li>${e}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+function renderRecovery() {
+  const rows = DATA.table1.filter((row) => row.batch_size === 256);
+  const series = [];
+  for (const name of OBJECTIVES) {
+    const points = rows.map((row) => {
+      const c = comparisonFor(row, name);
+      return { x: row.latent_dim, y: 1 - c.obtained.mean,
+        tip: `<b>${name}, N = ${row.latent_dim}</b><br>R² ${truncate(c.obtained.mean, 6)} ± ${formatStd(c.obtained.std)}<br>paper ${c.paper.mean}` };
+    });
+    series.push({ name, points, ...STYLE[name] });
+    series.push({ name: `${name} paper`, paper: true, marker: STYLE[name].marker,
+      points: rows.map((row) => { const c = comparisonFor(row, name); return { x: row.latent_dim, y: 1 - c.paper.mean, tip: `<b>${name}, N = ${row.latent_dim}</b><br>paper ${c.paper.mean}` }; }) });
+  }
+  const rescue = DATA.table1.find((row) => row.batch_size !== 256);
+  const extra = [];
+  if (rescue) {
+    const c = comparisonFor(rescue, 'SIGReg');
+    extra.push({ x: rescue.latent_dim, y: 1 - c.obtained.mean,
+      tip: `<b>SIGReg, N = ${rescue.latent_dim}, batch ${rescue.batch_size}</b><br>R² ${truncate(c.obtained.mean, 6)} ± ${formatStd(c.obtained.std)} (${c.obtained.seeds.length} seeds)<br>paper ${c.paper.mean}` });
+  }
+  objectiveLegend($('recovery-legend'), true);
+  lineChart($('recovery-chart'), { series, extra, xTicks: rows.map((r) => r.latent_dim), threshold: { y: 1e-3, label: 'R² 0.999' }, height: 380,
+    xTitle: 'Latent dimension N (number of hidden factors, log scale)', yTitle: '1 − R²(h → z), unitless, log scale' });
+}
+
+function renderTable1() {
+  const head = `<thead><tr><th class="num">N</th><th class="num">batch</th><th class="num">Mixing R²(x → z)</th>${OBJECTIVES.map((n) => `<th class="num">${n} R²(h → z)</th>`).join('')}</tr></thead>`;
+  const cell = (c, decimals) => {
+    if (!c) return '<td class="num na">—</td>';
+    const paper = c.paper ? `${c.paper.mean}${c.paper.std !== null ? ` ± ${formatStd(c.paper.std)}` : ''}` : '—';
+    return `<td class="num">${truncate(c.obtained.mean, decimals)} ± ${formatStd(c.obtained.std)}<small>paper ${paper}</small></td>`;
+  };
+  const body = DATA.table1.map((row) => `<tr><td class="num">${row.latent_dim}</td><td class="num">${row.batch_size}</td>${cell(row.mixing_r2_x_to_z, 3)}${OBJECTIVES.map((n) => cell(comparisonFor(row, n), 6)).join('')}</tr>`).join('');
+  $('table1').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function renderBatch() {
+  objectiveLegend($('batch-legend'), false);
+  const container = $('batch-charts');
+  container.innerHTML = '';
+  for (const latentDim of [...new Set(DATA.batch_curves.map((p) => p.latent_dim))]) {
+    const box = document.createElement('div');
+    box.innerHTML = `<p class="small"><b>N = ${latentDim}</b></p>`;
+    const chart = document.createElement('div');
+    chart.className = 'chart-wrap';
+    box.appendChild(chart);
+    container.appendChild(box);
+    const series = OBJECTIVES.map((name) => ({ name, ...STYLE[name],
+      points: DATA.batch_curves.filter((p) => p.latent_dim === latentDim && MODE_TO_NAME[p.objective] === name).map((p) => ({
+        x: p.batch_size, y: 1 - p.r2_h_to_z.mean,
+        tip: `<b>${name}, N = ${latentDim}, batch ${p.batch_size}</b><br>R² ${truncate(p.r2_h_to_z.mean, 6)} ± ${formatStd(p.r2_h_to_z.std)}<br>seeds ${p.r2_h_to_z.values.map((v) => truncate(v, 6)).join(', ')}` })) }));
+    lineChart(chart, { series, xTicks: [256, 512, 1024, 2048], threshold: { y: 1e-3, label: 'R² 0.999' }, width: 540, height: 330,
+      xTitle: 'Batch size (samples per step, log scale)', yTitle: '1 − R²(h → z), log scale' });
+  }
+  const head = '<thead><tr><th>Table 9, N = 4096</th><th class="num">batch</th><th class="num">slices</th><th class="num">seeds</th><th class="num">R²(h → z)</th><th class="num">orthogonality error</th><th class="num">alignment</th></tr></thead>';
+  const value = (c, d) => `${truncate(c.obtained.mean, d)}${c.obtained.seeds.length > 1 ? ` ± ${formatStd(c.obtained.std)}` : ''}<small>paper ${c.paper.mean}${c.paper.std !== null && c.paper.std !== undefined ? ` ± ${c.paper.std}` : ''}</small>`;
+  $('table9').innerHTML = head + '<tbody>' + DATA.table9.map((row) => `<tr><td>${MODE_TO_NAME[row.objective]}</td><td class="num">${row.batch_size}</td><td class="num">${MODE_TO_NAME[row.objective] === 'SIGReg' ? row.sigreg_slices : '—'}</td><td class="num">${row.r2_h_to_z.obtained.seeds.length}</td><td class="num">${value(row.r2_h_to_z, 6)}</td><td class="num">${value(row.orthogonality_error, 3)}</td><td class="num">${value(row.final_alignment, 3)}</td></tr>`).join('') + '</tbody>';
+}
+
+const REGULARIZER = {
+  SIGReg: ['sigreg', 'SIGReg loss (distance to a Gaussian, summed over the batch)'],
+  VICReg: ['whiten', 'Whitening loss ‖Cov − I‖² (mean over entries)'],
+  InfoNCE: ['total', 'InfoNCE loss (nats per pair)'],
+};
+
+function renderCurves(latentDim) {
+  const curves = DATA.objective_curves.filter((c) => c.latent_dim === latentDim);
+  const seriesOf = (key, transform = (v) => v) => curves.map((c) => {
+    const name = MODE_TO_NAME[c.objective];
+    const values = c.series.find(([k]) => k === key)[1];
+    return { name, ...STYLE[name], marker: null, points: c.steps.map((step, i) => ({ x: step, y: transform(values[i]), tip: `<b>${name}, step ${step}</b><br>${key} ${values[i].toPrecision(5)}` })) };
+  });
+  const stepTicks = [0, 5000, 10000, 15000, 20000];
+  const stepFormat = (s) => (s ? `${s / 1000}k` : '0');
+  lineChart($('curve-r2'), { series: seriesOf('r2_hz', (v) => 1 - v), xLog: false, xTicks: stepTicks, xFormat: stepFormat, threshold: { y: 1e-3, label: 'R² 0.999' }, width: 540, height: 310,
+    xTitle: 'Training step (optimizer updates)', yTitle: '1 − R²(h → z), log scale' });
+  lineChart($('curve-align'), { series: seriesOf('align'), xLog: false, xTicks: stepTicks, xFormat: stepFormat, width: 540, height: 310,
+    xTitle: 'Training step (optimizer updates)', yTitle: 'Alignment loss, log scale' });
+  const container = $('curve-regularizers');
+  container.innerHTML = '';
+  for (const name of OBJECTIVES) {
+    const curve = curves.find((c) => MODE_TO_NAME[c.objective] === name);
+    if (!curve) continue;
+    const [key, title] = REGULARIZER[name];
+    const box = document.createElement('div');
+    box.innerHTML = `<p class="small"><b>${title}</b>, ${name} runs</p>`;
+    const chart = document.createElement('div');
+    chart.className = 'chart-wrap';
+    box.appendChild(chart);
+    container.appendChild(box);
+    const values = curve.series.find(([k]) => k === key)[1];
+    const positive = values.every((v) => v > 0);
+    lineChart(chart, { series: [{ name, ...STYLE[name], marker: null, endLabel: false, points: curve.steps.map((step, i) => ({ x: step, y: values[i], tip: `<b>step ${step}</b><br>${values[i].toPrecision(5)}` })) }],
+      xLog: false, yLog: positive, xTicks: [0, 10000, 20000], xFormat: stepFormat, width: 360, height: 250,
+      xTitle: 'Training step', yTitle: positive ? 'Loss, log scale' : 'Loss' });
+  }
+}
+
+function renderCurveControls() {
+  const dims = [...new Set(DATA.objective_curves.map((c) => c.latent_dim))].sort((a, b) => a - b);
+  const select = $('curve-dim');
+  select.innerHTML = dims.map((d) => `<option value="${d}">${d}</option>`).join('');
+  select.value = dims.includes(4096) ? 4096 : dims[dims.length - 1];
+  select.addEventListener('change', () => renderCurves(Number(select.value)));
+  objectiveLegend($('curve-legend'), false);
+  renderCurves(Number(select.value));
+}
+
+function renderContracts() {
+  const { pair, selection, probe } = DATA.contracts;
+  $('contracts-status').textContent = DATA.contracts.is_passing ? 'all three hold' : 'at least one fails';
+  const tile = (label, value, sub, ok) => `<div class="metric ${ok === undefined ? '' : ok ? 'good' : 'bad'}"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-sub">${sub}</div></div>`;
+  $('contracts').innerHTML = `
+    <div class="stack"><h3 class="fold-title">Pairs</h3>
+      <p class="small muted">Measured with the authors' sampling code (N = 64, 50 000 samples) and by recording what the engine calls.</p>
+      <div class="metrics">
+        ${tile('Training views correlation', pair.training_view_correlation.toFixed(4), `ρ² = ${(pair.rho ** 2).toFixed(4)}, not ρ = ${pair.rho}`, pair.is_training_correlation_rho_squared)}
+        ${tile('Evaluation pair correlation', pair.evaluation_pair_correlation.toFixed(4), `ρ = ${pair.rho}`, pair.is_evaluation_correlation_rho)}
+        ${tile('View variance', pair.training_view_variance.toFixed(4), 'unit Gaussian marginals', pair.has_unit_variance)}
+      </div></div>
+    <div class="stack"><h3 class="fold-title">Selection (N ≤ 32, K = 3)</h3>
+      <p class="small muted">Every candidate is saved. The winner must be the lowest final loss on one minibatch, with seeds seed + 1000k (which also change the mixing).</p>
+      <div class="metrics">
+        ${tile('Consistent cells', `${selection.consistent_cells} / ${selection.audited_cells}`, 'recorded winner = recomputed rule', selection.is_passing)}
+        ${tile('Winner not the best R²', `${selection.cells_where_selection_missed_best_r2}`, 'cells where another candidate had higher R²')}
+        ${tile('Largest R² given up', selection.largest_r2_gap_to_best_candidate.toExponential(1), 'best candidate minus winner')}
+      </div></div>
+    <div class="stack"><h3 class="fold-title">Probe</h3>
+      <p class="small muted">Our own affine least squares in float64 (and scikit-learn up to N = 1024) on the same points as the authors, then on a fresh held-out set.</p>
+      <div class="metrics">
+        ${tile('Agreeing encoders', `${probe.agreeing_encoders} / ${probe.audited_encoders}`, `within ${probe.agreement_tolerance.toExponential(0)}`, probe.is_passing)}
+        ${tile('Largest difference', probe.largest_difference_to_upstream.toExponential(1), 'to the authors\' R²')}
+      </div></div>`;
+  const dims = [...new Set(probe.held_out.map((h) => h.latent_dim))];
+  const pairFor = (n, name) => probe.held_out.find((h) => h.latent_dim === n && MODE_TO_NAME[h.objective] === name);
+  const cell = (h) => (h ? `<td class="num">${truncate(h.same_set_r2_h_to_z, 6)}<small>held-out ${truncate(h.held_out_r2_h_to_z, 6)}</small></td>` : '<td class="num na">—</td>');
+  $('held-out').innerHTML = `<caption class="small muted" style="text-align:left; padding-bottom: var(--s2)">Table 1 encoders scored on the points the affine map was fitted on (as in the paper) and on a fresh held-out set of the same size, seed means.</caption><thead><tr><th class="num">N</th>${OBJECTIVES.map((n) => `<th class="num">${n} R²(h → z)</th>`).join('')}</tr></thead><tbody>` +
+    dims.map((n) => `<tr><td class="num">${n}</td>${OBJECTIVES.map((name) => cell(pairFor(n, name))).join('')}</tr>`).join('') + '</tbody>';
+}
+
+function renderResources() {
+  const r = DATA.resources;
+  const deviceSplit = r.trainings_per_device.map(([device, count]) => `${count} trainings on ${device.replace('NVIDIA ', '')}`).join(', ');
+  $('device-split').textContent = deviceSplit;
+  const trainingHours = r.groups.reduce((h, g) => h + g.training_gpu_hours, 0);
+  const peak = Math.max(...r.groups.map((g) => g.largest_peak_memory_gigabytes || 0));
+  $('resources').innerHTML = `
+    <div class="metric"><div class="metric-label">GPU</div><div class="metric-value">A100</div><div class="metric-sub">${deviceSplit}</div></div>
+    <div class="metric"><div class="metric-label">Training time</div><div class="metric-value">${trainingHours.toFixed(1)} h</div><div class="metric-sub">container time ${r.container_gpu_hours ? r.container_gpu_hours.toFixed(1) + ' h' : '—'}, evaluation included</div></div>
+    <div class="metric"><div class="metric-label">Peak GPU memory</div><div class="metric-value">${peak.toFixed(1)} GB</div><div class="metric-sub">largest over every training</div></div>
+    <div class="metric"><div class="metric-label">Estimated cost</div><div class="metric-value">${r.estimated_container_cost_usd ? '$' + r.estimated_container_cost_usd.toFixed(0) : '—'}</div><div class="metric-sub">Modal list prices, cell containers</div></div>`;
+  $('versions').textContent = `Python ${r.python_versions.join(', ')} · PyTorch ${r.torch_versions.join(', ')} · authors' code ${r.upstream_commits.map((c) => c.slice(0, 7)).join(', ')} · ` +
+    r.groups.map((g) => `${g.group}: ${g.cells} cells, ${g.trainings} trainings`).join(' · ');
+  $('runs-link').href = DATA.runs_url;
+  $('trace-link').href = DATA.trace_url;
+}
+
+function showTab(name) {
+  const known = [...document.querySelectorAll('[data-panel]')].map((panel) => panel.dataset.panel);
+  const tab = known.includes(name) ? name : 'verdict';
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== tab;
+  for (const button of document.querySelectorAll('#tabs button')) {
+    if (button.dataset.tab === tab) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  }
+}
+for (const button of document.querySelectorAll('#tabs button')) {
+  button.addEventListener('click', () => { history.replaceState(null, '', `#${button.dataset.tab}`); showTab(button.dataset.tab); window.scrollTo(0, 0); });
+}
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+
+$('claim').textContent = DATA.claim_card.claim;
+$('task').textContent = DATA.claim_card.task;
+$('upstream-commit').textContent = DATA.resources.upstream_commits[0].slice(0, 7);
+renderVerdict();
+renderCriteria();
+renderRecovery();
+renderTable1();
+renderBatch();
+renderCurveControls();
+renderContracts();
+renderResources();
+showTab(location.hash.slice(1));
+</script>
+</body>
+</html>

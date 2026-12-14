@@ -1,0 +1,284 @@
+{
+  "pair": {
+    "rho": 0.95,
+    "training_view_correlation": 0.90239018201828,
+    "evaluation_pair_correlation": 0.9498765468597412,
+    "training_view_variance": 0.9991408586502075,
+    "tolerance": 0.002795084971874737,
+    "is_training_correlation_rho_squared": true,
+    "is_evaluation_correlation_rho": true,
+    "has_unit_variance": true,
+    "is_engine_training_on_two_views": true,
+    "is_engine_evaluating_on_one_partner": true,
+    "is_passing": true
+  },
+  "selection": {
+    "audited_cells": 75,
+    "consistent_cells": 75,
+    "cells_where_selection_missed_best_r2": 37,
+    "largest_r2_gap_to_best_candidate": 0.04467499256134033,
+    "is_passing": true
+  },
+  "probe": {
+    "audited_encoders": 374,
+    "agreeing_encoders": 374,
+    "largest_difference_to_upstream": 5.933738966845681e-08,
+    "agreement_tolerance": 1e-06,
+    "held_out": [
+      {
+        "latent_dim": 2,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9507910027235316,
+        "held_out_r2_h_to_z": 0.9511621872939605
+      },
+      {
+        "latent_dim": 2,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999981164366659,
+        "held_out_r2_h_to_z": 0.999998116409851
+      },
+      {
+        "latent_dim": 2,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999964389607351,
+        "held_out_r2_h_to_z": 0.9999964296124608
+      },
+      {
+        "latent_dim": 4,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9107055025129451,
+        "held_out_r2_h_to_z": 0.910354791929359
+      },
+      {
+        "latent_dim": 4,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999963469216867,
+        "held_out_r2_h_to_z": 0.9999962715524422
+      },
+      {
+        "latent_dim": 4,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999873274697926,
+        "held_out_r2_h_to_z": 0.9999870525783564
+      },
+      {
+        "latent_dim": 8,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.8864630462683631,
+        "held_out_r2_h_to_z": 0.8861064550409153
+      },
+      {
+        "latent_dim": 8,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999934294473354,
+        "held_out_r2_h_to_z": 0.9999933546553518
+      },
+      {
+        "latent_dim": 8,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999885052373692,
+        "held_out_r2_h_to_z": 0.9999886122346446
+      },
+      {
+        "latent_dim": 16,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.999880124516223,
+        "held_out_r2_h_to_z": 0.9998799759902258
+      },
+      {
+        "latent_dim": 16,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999889365569391,
+        "held_out_r2_h_to_z": 0.9999888678662818
+      },
+      {
+        "latent_dim": 16,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999872381714041,
+        "held_out_r2_h_to_z": 0.9999871993100715
+      },
+      {
+        "latent_dim": 32,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9082390316090381,
+        "held_out_r2_h_to_z": 0.9073180684361659
+      },
+      {
+        "latent_dim": 32,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999813739287496,
+        "held_out_r2_h_to_z": 0.9999812301371449
+      },
+      {
+        "latent_dim": 32,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999814001985209,
+        "held_out_r2_h_to_z": 0.9999813065156313
+      },
+      {
+        "latent_dim": 64,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.6491649127722013,
+        "held_out_r2_h_to_z": 0.6442434820931054
+      },
+      {
+        "latent_dim": 64,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.999966973091268,
+        "held_out_r2_h_to_z": 0.9999664689194594
+      },
+      {
+        "latent_dim": 64,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999685292076265,
+        "held_out_r2_h_to_z": 0.999968016315117
+      },
+      {
+        "latent_dim": 128,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.5664470139113705,
+        "held_out_r2_h_to_z": 0.5555835701566691
+      },
+      {
+        "latent_dim": 128,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999385747200291,
+        "held_out_r2_h_to_z": 0.9999372579174572
+      },
+      {
+        "latent_dim": 128,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9999418085329885,
+        "held_out_r2_h_to_z": 0.9999405779565359
+      },
+      {
+        "latent_dim": 256,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.6964963016203607,
+        "held_out_r2_h_to_z": 0.6803810877587878
+      },
+      {
+        "latent_dim": 256,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9998837907477973,
+        "held_out_r2_h_to_z": 0.9998776760057559
+      },
+      {
+        "latent_dim": 256,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9998893556300343,
+        "held_out_r2_h_to_z": 0.9998835226757045
+      },
+      {
+        "latent_dim": 512,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.7043709901647641,
+        "held_out_r2_h_to_z": 0.6715914041151935
+      },
+      {
+        "latent_dim": 512,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.999775516684692,
+        "held_out_r2_h_to_z": 0.9997505082770732
+      },
+      {
+        "latent_dim": 512,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9997859001850232,
+        "held_out_r2_h_to_z": 0.9997620962546028
+      },
+      {
+        "latent_dim": 1024,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.7199825912982032,
+        "held_out_r2_h_to_z": 0.6527211404258109
+      },
+      {
+        "latent_dim": 1024,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9995609328345431,
+        "held_out_r2_h_to_z": 0.9994547875058695
+      },
+      {
+        "latent_dim": 1024,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9995816236700314,
+        "held_out_r2_h_to_z": 0.9994804634957589
+      },
+      {
+        "latent_dim": 2048,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.7271339357221818,
+        "held_out_r2_h_to_z": 0.6435577409047905
+      },
+      {
+        "latent_dim": 2048,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9990437981594198,
+        "held_out_r2_h_to_z": 0.9987508956915111
+      },
+      {
+        "latent_dim": 2048,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.9990948008746763,
+        "held_out_r2_h_to_z": 0.9988175360533837
+      },
+      {
+        "latent_dim": 4096,
+        "objective": "infonce",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.727091830902352,
+        "held_out_r2_h_to_z": 0.6435087489110535
+      },
+      {
+        "latent_dim": 4096,
+        "objective": "lejepa",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.6627795781596755,
+        "held_out_r2_h_to_z": 0.558536883201454
+      },
+      {
+        "latent_dim": 4096,
+        "objective": "whiten",
+        "encoders": 5,
+        "same_set_r2_h_to_z": 0.6482737969647115,
+        "held_out_r2_h_to_z": 0.5400786715141738
+      }
+    ],
+    "is_passing": true
+  },
+  "is_passing": true
+}

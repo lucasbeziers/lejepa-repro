@@ -1,0 +1,48 @@
+{
+  "verdict": "verified",
+  "verdict_rule": "verified if V0-V3 all pass; falsified if one fails clearly; inconclusive otherwise",
+  "checks": [
+    {
+      "criterion_id": "V0",
+      "statement": "The pair, selection and probe contracts are independently authenticated",
+      "is_passing": true,
+      "evidence": [
+        "pairs: True",
+        "selection: 75/75 cells consistent",
+        "probe: 374/374 encoders within 1e-06 (largest difference 5.93e-08)"
+      ]
+    },
+    {
+      "criterion_id": "V1",
+      "statement": "SIGReg and VICReg keep R2(h -> z) > 0.999 for every N <= 2048",
+      "is_passing": true,
+      "evidence": [
+        "lowest seed mean: 0.999043 (SIGReg, N=2048)"
+      ]
+    },
+    {
+      "criterion_id": "V2",
+      "statement": "InfoNCE has R2 >= 0.99 at N = 16 but < 0.90 for every N >= 64",
+      "is_passing": true,
+      "evidence": [
+        "N=16: 0.999880",
+        "highest for N >= 64: 0.727133 (N=2048)"
+      ]
+    },
+    {
+      "criterion_id": "V3",
+      "statement": "At N = 4096 with batch 256, SIGReg and VICReg stay below 0.999; with batch 1024, SIGReg goes back above 0.999",
+      "is_passing": true,
+      "evidence": [
+        "batch 256 SIGReg: 0.662779",
+        "batch 256 VICReg: 0.648273",
+        "batch 1024 SIGReg: 0.999449"
+      ]
+    }
+  ],
+  "cells": 224,
+  "runs": [
+    ".cache/runs/runs/table1/20261206T111946Z_2a362fe",
+    ".cache/runs/runs/batch/20261206T112417Z_2a362fe"
+  ]
+}

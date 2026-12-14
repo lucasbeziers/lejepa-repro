@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Upstream checkout and local run outputs (runs are archived on the Hub, not in git)
+.cache/
+outputs/

@@ -1,0 +1,53 @@
+{
+  "trainings_per_device": [
+    [
+      "NVIDIA A100 80GB PCIe",
+      215
+    ],
+    [
+      "NVIDIA A100-SXM4-40GB",
+      159
+    ]
+  ],
+  "torch_versions": [
+    "2.8.0+cu128"
+  ],
+  "python_versions": [
+    "3.11.18"
+  ],
+  "upstream_commits": [
+    "de7503f1b2291ba1e9fc03d9c433180794803440"
+  ],
+  "groups": [
+    {
+      "group": "batch_curve",
+      "cells": 39,
+      "trainings": 39,
+      "training_gpu_hours": 5.998027777777779,
+      "largest_peak_memory_gigabytes": 18.556
+    },
+    {
+      "group": "batch_rescue",
+      "cells": 3,
+      "trainings": 3,
+      "training_gpu_hours": 0.5096111111111111,
+      "largest_peak_memory_gigabytes": 2.415
+    },
+    {
+      "group": "slices",
+      "cells": 2,
+      "trainings": 2,
+      "training_gpu_hours": 0.27422222222222226,
+      "largest_peak_memory_gigabytes": 2.464
+    },
+    {
+      "group": "table1",
+      "cells": 180,
+      "trainings": 330,
+      "training_gpu_hours": 6.580222222222223,
+      "largest_peak_memory_gigabytes": 5.639
+    }
+  ],
+  "container_gpu_hours": 13.45755555555555,
+  "estimated_container_cost_usd": 35.43621996799998
+}

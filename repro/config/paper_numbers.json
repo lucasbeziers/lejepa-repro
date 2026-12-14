@@ -1,0 +1,391 @@
+{
+  "source": "arXiv 2605.26379v2, Table 1 (p. 7) and Table 9 (App. H.10). Std in absolute units (the paper prints them scaled).",
+  "aggregation": "mean and np.std (ddof=0) over seeds; values are truncated (math.floor), not rounded, by the authors' make_table_scaling.py",
+  "column_std_scales": {
+    "mixing_r2_x_to_z": 0.001,
+    "SIGReg": 1e-07,
+    "VICReg": 1e-07,
+    "InfoNCE": 0.001
+  },
+  "table1": [
+    {
+      "latent_dim": 2,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.781,
+        "std": 0.0021
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999998,
+          "std": 3.4e-07
+        },
+        "VICReg": {
+          "mean": 0.999996,
+          "std": 8.4e-07
+        },
+        "InfoNCE": {
+          "mean": 0.950961,
+          "std": 0.0016
+        }
+      }
+    },
+    {
+      "latent_dim": 4,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.727,
+        "std": 0.024
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999996,
+          "std": 1.2e-06
+        },
+        "VICReg": {
+          "mean": 0.999987,
+          "std": 5.4e-06
+        },
+        "InfoNCE": {
+          "mean": 0.910871,
+          "std": 0.0082
+        }
+      }
+    },
+    {
+      "latent_dim": 8,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.728,
+        "std": 0.01
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999993,
+          "std": 9e-07
+        },
+        "VICReg": {
+          "mean": 0.999988,
+          "std": 4.8e-07
+        },
+        "InfoNCE": {
+          "mean": 0.886818,
+          "std": 0.042
+        }
+      }
+    },
+    {
+      "latent_dim": 16,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.734,
+        "std": 0.0063
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999988,
+          "std": 4.9e-07
+        },
+        "VICReg": {
+          "mean": 0.999987,
+          "std": 4.6e-07
+        },
+        "InfoNCE": {
+          "mean": 0.99988,
+          "std": 1e-05
+        }
+      }
+    },
+    {
+      "latent_dim": 32,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.737,
+        "std": 0.0023
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999981,
+          "std": 7.2e-07
+        },
+        "VICReg": {
+          "mean": 0.999981,
+          "std": 9.4e-07
+        },
+        "InfoNCE": {
+          "mean": 0.907809,
+          "std": 0.026
+        }
+      }
+    },
+    {
+      "latent_dim": 64,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.737,
+        "std": 0.0015
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999966,
+          "std": 7.4e-07
+        },
+        "VICReg": {
+          "mean": 0.999968,
+          "std": 8.1e-07
+        },
+        "InfoNCE": {
+          "mean": 0.648496,
+          "std": 0.0031
+        }
+      }
+    },
+    {
+      "latent_dim": 128,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.739,
+        "std": 0.00061
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999938,
+          "std": 3.2e-07
+        },
+        "VICReg": {
+          "mean": 0.999942,
+          "std": 7.2e-07
+        },
+        "InfoNCE": {
+          "mean": 0.566955,
+          "std": 0.0066
+        }
+      }
+    },
+    {
+      "latent_dim": 256,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.742,
+        "std": 0.00049
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999884,
+          "std": 7.9e-07
+        },
+        "VICReg": {
+          "mean": 0.999889,
+          "std": 7.2e-07
+        },
+        "InfoNCE": {
+          "mean": 0.696587,
+          "std": 0.00049
+        }
+      }
+    },
+    {
+      "latent_dim": 512,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.749,
+        "std": 0.0003
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999775,
+          "std": 6.7e-07
+        },
+        "VICReg": {
+          "mean": 0.999785,
+          "std": 6.9e-07
+        },
+        "InfoNCE": {
+          "mean": 0.704393,
+          "std": 0.00026
+        }
+      }
+    },
+    {
+      "latent_dim": 1024,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.763,
+        "std": 0.00017
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999561,
+          "std": 1.2e-06
+        },
+        "VICReg": {
+          "mean": 0.999582,
+          "std": 1.1e-06
+        },
+        "InfoNCE": {
+          "mean": 0.720241,
+          "std": 0.0002
+        }
+      }
+    },
+    {
+      "latent_dim": 2048,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.768,
+        "std": 5e-05
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.999043,
+          "std": 7.9e-07
+        },
+        "VICReg": {
+          "mean": 0.999094,
+          "std": 7.5e-07
+        },
+        "InfoNCE": {
+          "mean": 0.72714,
+          "std": 0.0001
+        }
+      }
+    },
+    {
+      "latent_dim": 4096,
+      "batch_size": 256,
+      "seeds": 5,
+      "mixing_r2_x_to_z": {
+        "mean": 0.768,
+        "std": 3e-05
+      },
+      "r2_h_to_z": {
+        "SIGReg": {
+          "mean": 0.663,
+          "std": null
+        },
+        "VICReg": {
+          "mean": 0.652,
+          "std": null
+        },
+        "InfoNCE": {
+          "mean": 0.727111,
+          "std": 2e-05
+        }
+      },
+      "note": "Hand-written row in the paper: SIGReg and VICReg are printed without std (Table 9 gives them)."
+    }
+  ],
+  "table1_rescue": {
+    "latent_dim": 4096,
+    "objective": "SIGReg",
+    "batch_size": 1024,
+    "seeds": 3,
+    "r2_h_to_z": {
+      "mean": 0.999449,
+      "std": null
+    }
+  },
+  "table9": [
+    {
+      "objective": "SIGReg",
+      "batch_size": 256,
+      "sigreg_slices": 256,
+      "seeds": 5,
+      "r2_h_to_z": {
+        "mean": 0.663,
+        "std": 0.001
+      },
+      "orthogonality_error": {
+        "mean": 2.51,
+        "std": 0.15
+      },
+      "final_alignment": 0.272
+    },
+    {
+      "objective": "SIGReg",
+      "batch_size": 256,
+      "sigreg_slices": 1024,
+      "seeds": 1,
+      "r2_h_to_z": {
+        "mean": 0.663,
+        "std": null
+      },
+      "orthogonality_error": {
+        "mean": 2.27,
+        "std": null
+      },
+      "final_alignment": 0.27
+    },
+    {
+      "objective": "SIGReg",
+      "batch_size": 1024,
+      "sigreg_slices": 256,
+      "seeds": 3,
+      "r2_h_to_z": {
+        "mean": 0.99945,
+        "std": 2e-07
+      },
+      "orthogonality_error": {
+        "mean": 0.027,
+        "std": null
+      },
+      "final_alignment": 0.049
+    },
+    {
+      "objective": "SIGReg",
+      "batch_size": 1024,
+      "sigreg_slices": 1024,
+      "seeds": 1,
+      "r2_h_to_z": {
+        "mean": 0.99945,
+        "std": null
+      },
+      "orthogonality_error": {
+        "mean": 0.027,
+        "std": null
+      },
+      "final_alignment": 0.049
+    },
+    {
+      "objective": "VICReg",
+      "batch_size": 256,
+      "sigreg_slices": null,
+      "seeds": 5,
+      "r2_h_to_z": {
+        "mean": 0.652,
+        "std": 0.002
+      },
+      "orthogonality_error": {
+        "mean": 2.09,
+        "std": 0.09
+      },
+      "final_alignment": 0.273
+    },
+    {
+      "objective": "InfoNCE",
+      "batch_size": 256,
+      "sigreg_slices": null,
+      "seeds": 5,
+      "r2_h_to_z": {
+        "mean": 0.727,
+        "std": 0.0
+      },
+      "orthogonality_error": {
+        "mean": 4.03,
+        "std": 0.0
+      },
+      "final_alignment": 0.252
+    }
+  ]
+}

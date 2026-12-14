@@ -1,0 +1,27 @@
+Device: cpu
+
+  Encoder 1/3 (seed=0)
+  step     0 | lr=3.0e-03 align=2.69e-01 sig=128.1 R²(h->z)=0.6599 orth=16.6769
+  step  5000 | lr=3.0e-03 align=4.89e-02 sig=1.7 R²(h->z)=0.9995 orth=0.0769
+  step 10000 | lr=3.0e-03 align=4.90e-02 sig=2.1 R²(h->z)=0.9997 orth=0.0639
+  step 15000 | lr=1.5e-03 align=4.77e-02 sig=2.0 R²(h->z)=0.9998 orth=0.0581
+  step 20000 | lr=0.0e+00 align=5.11e-02 sig=2.0 R²(h->z)=1.0000 orth=0.0102
+    R²(h->z)=1.0000 orth=0.0102 loss=0.051098
+
+  Encoder 2/3 (seed=1000)
+  step     0 | lr=3.0e-03 align=2.73e-01 sig=133.8 R²(h->z)=0.6628 orth=18.2524
+  step  5000 | lr=3.0e-03 align=4.92e-02 sig=2.6 R²(h->z)=0.9996 orth=0.0572
+  step 10000 | lr=3.0e-03 align=4.95e-02 sig=1.7 R²(h->z)=0.9996 orth=0.0707
+  step 15000 | lr=1.5e-03 align=4.77e-02 sig=1.6 R²(h->z)=0.9998 orth=0.0504
+  step 20000 | lr=0.0e+00 align=4.88e-02 sig=2.4 R²(h->z)=1.0000 orth=0.0095
+    R²(h->z)=1.0000 orth=0.0095 loss=0.048820
+
+  Encoder 3/3 (seed=2000)
+  step     0 | lr=3.0e-03 align=3.62e-01 sig=159.0 R²(h->z)=0.6204 orth=21.3720
+  step  5000 | lr=3.0e-03 align=8.78e-02 sig=10.3 R²(h->z)=0.8642 orth=2.3407
+  step 10000 | lr=3.0e-03 align=8.93e-02 sig=6.3 R²(h->z)=0.8641 orth=2.3370
+  step 15000 | lr=1.5e-03 align=8.91e-02 sig=6.9 R²(h->z)=0.8644 orth=2.3395
+  step 20000 | lr=0.0e+00 align=9.10e-02 sig=8.7 R²(h->z)=0.8645 orth=2.3368
+    R²(h->z)=0.8645 orth=2.3368 loss=0.090974
+Saved N=16_lejepa_seed=0.json
+  R²(h->z)=1.0000 orth=0.0095

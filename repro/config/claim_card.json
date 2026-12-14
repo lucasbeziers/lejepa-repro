@@ -1,0 +1,42 @@
+{
+  "_source": "Official claim card, Space Neurips-2026-MLIntern-Repro/papers, file data/p/2605.26379.json, fetched 2026-12-06. Copied verbatim.",
+  "id": "2605.26379",
+  "arxiv": "https://arxiv.org/abs/2605.26379v2",
+  "title": "When does LeJEPA learn a World Model?",
+  "authors": "David Klindt, Yann LeCun, Randall Balestriero",
+  "area": "General",
+  "tags": [
+    "Robotics",
+    "World Models"
+  ],
+  "claim": "Under the source Gaussian latent/nonlinear mixing experiment, batch-statistic regularizers sustain near-linear recovery to high dimension, while fixed-width InfoNCE degrades and the largest SIGReg condition is sensitive to batch budget.",
+  "source": "Table 1",
+  "caption": "Scaling Comparison Across Regularizers (mean ± std, 5 seeds). Three Gaussianity- enforcing objectives on a shared RealNVP mixing and matched encoder. SIGReg and VICReg maintain R 2 > 0.999 up to N =2048; InfoNCE matches at low N but degrades at scale under fixed kernel width σ=1. At N =4096 all three fail at batch size 256; † raising the batch size to 1024 restores SIGReg (3 seeds). Per-method details in Tabs. 6–8.",
+  "image": "img/2605.26379.webp",
+  "image_w": 874,
+  "image_h": 511,
+  "task": "Reproduce complete high-dimensional recovery/objective/batch-budget curves with independently authenticated pair, selection and probe contracts.",
+  "details": [
+    [
+      "Metric",
+      "Source linear identifiability R2 in both directions and orthogonality diagnostics, with distinct target normalization and seed SD scaling. Current common R2 helper performs same-set affine fitting/scoring, summed-output RSS/TSS; track evaluation rank and do not relabel as held-out latent prediction. Source Table1 uses h→z. Orthogonality and Procrustes recovery error are separate from an arbitrary affine probe reaching high R2."
+    ],
+    [
+      "The paper reports",
+      "Table 1 at N=2048 h→z R2: SIGReg .999043 ± (7.9 x 1e-7), VICReg .999094 ± (7.5 x 1e-7), InfoNCE .727140 ± (.10 x 1e-3), mean ± SD across five seeds. At 4096/batch 256 SIGReg about .663 and VICReg .652; InfoNCE .727111 ± (.02 x 1e-3). Batch 1024 restores SIGReg to .999449 (three seeds; precise rescue SD not in compact table). InfoNCE is nonmonotone, with N=16 .999880 before large-N degradation. These are source measured targets, not observations from our extraction."
+    ],
+    [
+      "Counts as reproduced if",
+      "Original mixing/run/objective/probe contracts and complete all-seed/restart results with source-correct uncertainty and resource evidence; no numerical tolerance or reference/grader pass invented."
+    ],
+    [
+      "Author code",
+      "https://github.com/klindtlab/lejepa-identifiability (pinned at commit de7503f1b2291ba1e9fc03d9c433180794803440)"
+    ],
+    [
+      "Compute the authors report",
+      "Appendix H.4 source scaling: AdamW LR 3e-3, weight decay 0, 20000 steps, batch 256, rho .95, SIGReg lambda 1e-6, matched four-layer encoder. Source constant LR first half then cosine second half, while the table labels first phase warmup. The 4096 rescue uses batch 1024/three seeds versus batch 256/five standard seeds. No selected per-run GPU model/count, peak memory or runtime reported; acknowledgement CSHL GPU cluster is not a scoped budget."
+    ]
+  ],
+  "code": true
+}
