@@ -7,6 +7,10 @@ Reproduction of Table 1 of **[When Does LeJEPA Learn a World Model?](https://arx
 The Space page (`space/template.html`, built into `index.html`) shows the verdict, Table 1 next to the paper, the recovery, batch-budget and objective
 curves, and the three contracts.
 
+[![The race: SIGReg and VICReg unscramble the hidden world, InfoNCE keeps a bend](docs/images/explainer-race.png)](https://huggingface.co/spaces/LucasBeziers/lejepa-world-explainer)
+
+*One real 2-dimensional run per objective, replayed in the [interactive explainer](https://huggingface.co/spaces/LucasBeziers/lejepa-world-explainer): SIGReg (LeJEPA) and VICReg recover 99.999 % of the hidden world, InfoNCE stops at 94.9 %.*
+
 ## Claim and verdict
 
 > Under the source Gaussian latent/nonlinear mixing experiment, batch-statistic regularizers sustain near-linear
@@ -26,9 +30,17 @@ pair, selection and probe contracts.*
 | V2 · InfoNCE ≥ 0.99 at N = 16, < 0.90 for every N ≥ 64 | 0.999880 at N = 16; at most 0.727133 for N ≥ 64 |
 | V3 · N = 4096: batch 256 below 0.999 for SIGReg and VICReg, batch 1024 restores SIGReg | 0.662779 and 0.648273 at batch 256; 0.999449 at batch 1024 |
 
+![Recovery against latent dimension: our runs (filled) on top of the paper's Table 1 (hollow)](docs/images/recovery.png)
+
+*1 − R²(h → z), lower is better. Filled markers are our 374 trainings, hollow markers the paper's Table 1: they overlap everywhere.*
+
 New result: the authors write that they "have not determined the exact transition batch size". At N = 4096 SIGReg
 reaches 0.998692 at batch 512 and 0.999449 at batch 1024 (3 seeds each), so the transition lies between 512 and
 1024 (`results/batch_curves.csv`).
+
+![Batch budget at N = 2048 and N = 4096](docs/images/batch-budget.png)
+
+*At N = 4096, SIGReg and VICReg fail at batch 256 and cross the R² = 0.999 line between batch 512 and 1024.*
 
 Caveat: like the paper, R² is scored on the points the affine probe was fitted on. On a fresh held-out set of the
 same size, SIGReg at N = 2048 gives 0.998750, below 0.999 (`results/contracts.json`, page section "contracts").
